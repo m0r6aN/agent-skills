@@ -102,7 +102,7 @@ Then run Verification.
 
 | Rationalization | Reality |
 |---|---|
-| "It's only untracked files, nothing of value" | Untracked files are work. Commit them in the recovery commit before anything is removed. |
+| "It's only untracked files, nothing of value" | Untracked files are work. Preserve them locally unless reviewed as safe to publish. |
 | "The worktree is clean, so the branch can go too" | A clean worktree says nothing about unpushed commits. Check `git branch -r --contains <head>` before deleting any branch. |
 | "status printed nothing, so it's clean" | Check the exit code. A broken link or ownership error also prints nothing to stdout. A failed status is never clean. |
 | "The worktree link is broken, so it's junk - force-remove it" | A broken link usually means the repo moved. Repair it and classify it like any other worktree. |

@@ -65,6 +65,19 @@ npx skills add addyosmani/agent-skills --skill test-driven-development   # red-g
 > a `references/` directory inside the installed skill. This portability gap is
 > tracked in [#361](https://github.com/addyosmani/agent-skills/issues/361).
 
+> **Working from a clone? Link the skills, don't copy them.**
+>
+> ```bash
+> ln -s /path/to/agent-skills/skills/<name> ~/.claude/skills/<name>
+> ```
+>
+> A copy is a fork the moment you make it: `git pull` does not reach it,
+> `node scripts/validate-skills.js` cannot check it, and nothing warns you when
+> it rots — an outdated skill looks exactly like a current one. A link is the
+> checkout, so fixes land everywhere at once. The trade-off is that the clone
+> has to stay where it is: move or delete it and the installed skill disappears
+> with it.
+
 Prefer a native integration? Pick your tool below.
 
 <details>
@@ -271,6 +284,7 @@ The commands above are entry points. The pack includes 26 skills total — 25 li
 | [code-simplification](skills/code-simplification/SKILL.md) | Chesterton's Fence, Rule of 500, reduce complexity while preserving exact behavior | Code works but is harder to read or maintain than it should be |
 | [security-and-hardening](skills/security-and-hardening/SKILL.md) | OWASP Top 10 prevention, auth patterns, secrets management, dependency auditing, three-tier boundary system | Handling user input, auth, data storage, or external integrations |
 | [performance-optimization](skills/performance-optimization/SKILL.md) | Measure-first approach - Core Web Vitals targets, profiling workflows, bundle analysis, anti-pattern detection | Performance requirements exist or you suspect regressions |
+| [melt-faces](skills/melt-faces/SKILL.md) | Blunt, evidence-backed premium and enterprise-grade product teardown (UI, UX, IA, a11y, perf, trust, governance, onboarding, AI value), solo or with up to 10 specialist agents. States exactly what it could and couldn't see; returns what's good, what's broken by urgency, and must-have ideas | Before a launch, demo, or enterprise sale, or whenever you ask "is this premium?" |
 
 ### Ship - Deploy with confidence
 
@@ -371,6 +385,7 @@ agent-skills/
 │   ├── code-simplification/           #   Review
 │   ├── security-and-hardening/        #   Review
 │   ├── performance-optimization/      #   Review
+│   ├── melt-faces/                    #   Review
 │   ├── git-workflow-and-versioning/   #   Ship
 │   ├── lumber-jack/                   #   Ship
 │   ├── ci-cd-and-automation/          #   Ship
