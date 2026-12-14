@@ -1,4 +1,4 @@
-# Seat Invocations - this machine (Clint's rig "m0r6aN", Windows; verified 2026-10-17, Pi via cmd /c)
+# Seat Invocations - this machine (Clint's rig "m0r6aN", Windows; verified 2026-10-17, roster re-smoke-tested 2026-11-10, Pi via cmd /c)
 
 Maintained state, not gospel: if a seat below fails twice, diagnose, fix, and UPDATE this
 file so the next run inherits the fix. All commands assume cwd = the directory containing
@@ -27,26 +27,32 @@ cmd /c pi -p --no-session --no-mcp -ne -ns -nc -np --tools read --provider <prov
   `pi --list-models` spells it (namespaces differ: `anthropic/claude-opus-5.5` on
   OpenRouter uses dots, native/OpenCode ids use dashes).
 - Keep seats family-diverse (charter D5): never two seats from the same model family.
-  Put the charter's adversarial-review rows (gpt-6-astra, claude-opus-5.5) on the
+  Put the charter's adversarial-review rows (gpt-6.1-sol, claude-fable-5.2) on the
   adversarial lanes.
 
 ## Roster
 
-Smoke test 2026-10-17: `"Reply with exactly: OK"` with the template flags; all returned `OK`, exit 0.
-Times are the trivial-prompt round trip, not a real brief.
+Smoke test (rerun 2026-11-10): `"Reply with exactly: OK"` with the template flags. Times are the
+trivial-prompt round trip, not a real brief. Per-row pass/fail noted below.
 
 | Seat | Family | Provider | Model:thinking | Measured time | Notes |
 |---|---|---|---|---|---|
-| 1 | OpenAI | `openai` | `gpt-6-astra:high` | ~3s | Adversarial lane (charter frontier/adversarial row). Native OpenAI key works. |
-| 2 | Anthropic | `openrouter` | `anthropic/claude-opus-5.5:high` | ~3s | Adversarial lane. Native `anthropic` fails: 400 "Third-party apps now draw from your extra usage" (Claude plan needs extra-usage credit). `anthropic/claude-sonnet-5.5:high` also OK on OpenRouter (~3s). |
-| 3 | Google | `openrouter` | `google/gemini-4-argon:high` | ~5s | Native `google` fails: API_KEY_INVALID. |
-| 4 | xAI | `openrouter` | `x-ai/grok-4.7:high` | ~2s | Native `xai` fails: 403 team credits/monthly spend limit exhausted. |
+| 1 | OpenAI | `openai` | `gpt-6.1-sol:max` | ~5s | Adversarial lane (charter frontier/adversarial row). Native OpenAI key works. Passed 2026-11-10 (`:max` effort accepted). |
+| 2 | Anthropic | `anthropic` | `claude-fable-5-2:high` | BLOCKED | Adversarial lane. Use the dash-form id - dotted `claude-fable-5.2` 404s on native anthropic. Native billing is fine again (fallback row passes), but fable-5-2 is gated on client version: 400 `claude_code_version_too_old` - "Claude Code 2.1.280 does not support this model; 2.1.290+ required". Pi 1.5.1 hardcodes `claudeCodeVersion="2.1.280"` (sent as `user-agent: claude-cli/...` on the OAuth path); updating the claude CLI does NOT help - only a pi release that bumps that string. |
+| 2-fb | Anthropic | `anthropic` | `claude-opus-5-5:high` | ~4s | FALLBACK for seat 2 (user-approved). Passed 2/2 2026-11-10. **Use this for seat 2 until the pi version gate lifts.** Old OpenRouter route (`anthropic/claude-opus-5.5:high`, `anthropic/claude-sonnet-5.5:high`, ~3s) remains as last resort. |
+| 3 | Google | `google` | `gemini-4-argon:high` | FAIL | Native `google` still down: 403 "Your billing account has an outstanding balance" (pay at aistudio.google.com/billing). |
+| 3-fb | Google | `opencode-go` | `gemini-4-argon:high` | ~14s | FALLBACK route (user-designated). Passed 2026-11-10. Slowest seat - dispatch first. |
+| 4 | xAI | `xai` | `grok-4.7:high` | ~3s | Native `xai` WORKS again as of 2026-11-10 (the 2026-10-17 403 spend-limit is cleared). Fallback: `opencode-go` `grok-4.7:high` (~3s, passed 2026-11-10). |
 | 5 | Xiaomi MiMo (open-weight) | `opencode-go` | `MiMo-v2.6-Pro:high` | ~4s | Passed 2/2 (id is case-insensitive; list spells it `mimo-v2.6-pro`). Fallback: `openrouter` `xiaomi/mimo-v2.6-pro:high` (passed 2/2, 2-6s). Public-data briefs only per open-weight data policy. |
 | 5-alt | Fireworks Ember | `openrouter` | `fireworks/ember-1:high` | ~2s | FALLBACK ROUTE: native `fireworks` `accounts/fireworks/models/ember-1` fails 2/2 with 401 "The API key you provided is invalid." OpenRouter route passed 2/2. Swap in for seat 5 if MiMo is down. |
 
-Known-broken routes on this machine (2026-10-17): all `opencode/*` (401 "Upstream request
-failed: Invalid credential"), `fireworks/*` (401 invalid API key; re-confirmed on ember-1). `opencode-go/*` WORKS (separate key from `opencode`), native `anthropic`,
-`google`, `xai` (see notes). Re-test before switching back.
+Known-broken routes on this machine (re-tested 2026-11-10): native `google` (403 outstanding
+billing balance - use the `opencode-go` fallback row), `anthropic/claude-fable-5-2` (pi
+client-version gate - use the `claude-opus-5-5` fallback row). Presumed still broken (not
+retested): all `opencode/*` (401 "Upstream request failed: Invalid credential"),
+`fireworks/*` (401 invalid API key). WORKING: native `openai`, `xai`, `anthropic` (billing
+error of 2026-10-17 is gone; only the fable-5-2 version gate remains), `opencode-go/*`.
+Re-test before switching back.
 
 Config note: Pi warns that `C:\Users\clint\.pi\agent\models.json` has invalid schema
 (`providers.anthropic.baseUrl` empty). It did not block requests - native anthropic calls

@@ -33,7 +33,7 @@ cmd /c pi -p --no-session --no-mcp -ne -ns -nc -np --tools read --provider <prov
   `pi --list-models` spells it (namespaces differ: `anthropic/claude-opus-5.5` on
   OpenRouter uses dots, native/OpenCode ids use dashes).
 - Keep seats family-diverse (charter D5): never two seats from the same model family.
-  Put the charter's adversarial-review rows (gpt-6-astra, claude-opus-5.5) on the
+  Put the charter's adversarial-review rows (gpt-6.1-sol, claude-fable-5.2) on the
   adversarial lanes.
 
 ## Roster
