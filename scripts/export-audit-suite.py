@@ -9,7 +9,7 @@ import zipfile
 ROOT = Path(__file__).resolve().parent.parent
 SUITE = "plugins/audit-suite/"
 LOCAL_ONLY = re.compile(
-    r"^(skills/(?:synced|\.trash|parcel-compiler)/|contributors/parcel-compiler/SKILL\.md$|plugins/\.last_inuse_sweep$|"
+    r"^(debug/|skills/(?:synced|\.trash|parcel-compiler)/|contributors/parcel-compiler/SKILL\.md$|plugins/\.last_inuse_sweep$|"
     r"(?:plugins/audit-suite|skills/parcel-compiler)\.zip$)|"
     r"/ai-council/references/seats(?:\.md(?:\.bak)?|\.template\.md\.bak)$"
 )

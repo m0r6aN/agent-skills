@@ -71,7 +71,7 @@ const handoffs = [
   ['.gemini/commands/review.toml', 'security-review'],
 ];
 const decisionTree = fs.readFileSync(path.join(root, guide), 'utf8').split('## Quick Reference')[0];
-for (const [, name] of decisionTree.matchAll(/─→\s+([a-z0-9]+(?:-[a-z0-9]+)+)/g)) {
+for (const [, name] of decisionTree.matchAll(/→\s+([a-z0-9]+(?:-[a-z0-9]+)+)/g)) {
   assert(names.has(name), `Unknown decision-tree skill: ${name}`);
 }
 for (const [file, target] of handoffs) {
