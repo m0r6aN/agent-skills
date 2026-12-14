@@ -7,7 +7,7 @@
  * computes a hash from bytes (that stays pcc's `receipt verify` job).
  *
  * Structurally the same algorithm as
- * `skills/parcel-compiler/tool/src/receipts/canonical.ts` / `.../util/hash.ts`,
+ * `contributors/parcel-compiler/tool/src/receipts/canonical.ts` / `.../util/hash.ts`,
  * written independently (not imported) per the canonicalization-authority
  * boundary in the spec's Constraints.
  */

@@ -7,6 +7,8 @@ description: Breaks work into ordered tasks. Use when you have a spec or clear r
 
 ## Overview
 
+When the plan is executable, use `incremental-implementation` to build its next verified slice.
+
 Decompose work into small, verifiable tasks with explicit acceptance criteria. Good task breakdown is the difference between an agent that completes work reliably and one that produces a tangled mess. Every task should be small enough to implement, test, and verify in a single focused session.
 
 ## When to Use

@@ -2,6 +2,8 @@
 
 **Production-grade engineering skills for AI coding agents.**
 
+This fork builds on [Addy Osmani’s Agent Skills](https://github.com/addyosmani/agent-skills).
+
 Skills encode the workflows, quality gates, and best practices that senior engineers use when building software. These ones are packaged so AI agents follow them consistently across every phase of development.
 
 <a href="https://trendshift.io/repositories/25200" target="_blank"><img src="https://trendshift.io/api/badge/repositories/25200" alt="addyosmani%2Fagent-skills | Trendshift" style="width: 250px; height: 55px;" width="250" height="55"/></a>
@@ -21,10 +23,11 @@ Skills encode the workflows, quality gates, and best practices that senior engin
 
 ## Commands
 
-9 slash commands that map to the development lifecycle. Each one activates the right skills automatically.
+Slash commands that map to the development lifecycle. Each one activates the right skills automatically.
 
 | What you're doing | Command | Key principle |
 |-------------------|---------|---------------|
+| Drive a bounded outcome to completion | `/accomplish` | Agree on the finish line |
 | Define what to build | `/spec` | Spec before code |
 | Plan how to build it | `/plan` | Small, atomic tasks |
 | Build incrementally | `/build` | One slice at a time |
@@ -46,16 +49,16 @@ Skills also activate automatically based on what you're doing — designing an A
 **Fastest path — any agent, one command.** The open [skills CLI](https://github.com/vercel-labs/skills) installs into 70+ agents (Claude Code, Cursor, Codex, Copilot, Cline, and more):
 
 ```bash
-npx skills add addyosmani/agent-skills            # install all 26 skills
-npx skills add addyosmani/agent-skills --list     # browse before installing
+npx skills add m0r6aN/agent-skills            # browse and select skills
+npx skills add m0r6aN/agent-skills --list     # browse before installing
 ```
 
 Or grab individual skills:
 
 ```bash
-npx skills add addyosmani/agent-skills --skill code-review-and-quality   # five-axis review before merge
-npx skills add addyosmani/agent-skills --skill interview-me              # requirements interrogation, one question at a time
-npx skills add addyosmani/agent-skills --skill test-driven-development   # red-green-refactor, enforced
+npx skills add m0r6aN/agent-skills --skill code-review-and-quality   # five-axis review before merge
+npx skills add m0r6aN/agent-skills --skill interview-me              # requirements interrogation, one question at a time
+npx skills add m0r6aN/agent-skills --skill test-driven-development   # red-green-refactor, enforced
 ```
 
 > **Installing one skill?** A per-skill `npx` install copies only
@@ -85,26 +88,19 @@ Prefer a native integration? Pick your tool below.
 
 **Marketplace install:**
 
+<!-- BEGIN GENERATED CLAUDE INSTALL -->
+```bash
+claude plugin marketplace add m0r6aN/agent-skills
+claude plugin install agent-skills@m0r6an-agent-skills
+claude plugin install foreman-line@m0r6an-agent-skills # optional
+claude plugin install audit-suite@m0r6an-agent-skills # optional
 ```
-/plugin marketplace add addyosmani/agent-skills
-/plugin install agent-skills@addy-agent-skills
-```
-
-> **SSH errors?** The marketplace clones repos via SSH. If you don't have SSH keys set up on GitHub, either [add your SSH key](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/adding-a-new-ssh-key-to-your-github-account) or use the full HTTPS URL to force HTTPS cloning during the marketplace-add step:
-> ```bash
-> /plugin marketplace add https://github.com/addyosmani/agent-skills.git
-> /plugin install agent-skills@addy-agent-skills
-> ```
->
-> If `/plugin install` still fails with `git@github.com: Permission denied (publickey)` on Windows or macOS, the recommended workaround is to configure Git once to rewrite GitHub SSH URLs to HTTPS for subprocess clones:
-> ```bash
-> git config --global url."https://github.com/".insteadOf git@github.com:
-> ```
+<!-- END GENERATED CLAUDE INSTALL -->
 
 **Local / development:**
 
 ```bash
-git clone https://github.com/addyosmani/agent-skills.git
+git clone https://github.com/m0r6aN/agent-skills.git
 claude --plugin-dir /path/to/agent-skills
 ```
 
@@ -125,13 +121,13 @@ Install as a native plugin for skills and subagents. In affected Antigravity CLI
 **Install from the repo:**
 
 ```bash
-agy plugin install https://github.com/addyosmani/agent-skills.git
+agy plugin install https://github.com/m0r6aN/agent-skills.git
 ```
 
 **Install from a local clone:**
 
 ```bash
-git clone https://github.com/addyosmani/agent-skills.git
+git clone https://github.com/m0r6aN/agent-skills.git
 agy plugin install ./agent-skills
 ```
 
@@ -145,7 +141,7 @@ Install as native skills for auto-discovery, or add to `GEMINI.md` for persisten
 **Install from the repo:**
 
 ```bash
-gemini skills install https://github.com/addyosmani/agent-skills.git --path skills
+gemini skills install https://github.com/m0r6aN/agent-skills.git --path skills
 ```
 
 **Install from a local clone:**
@@ -191,10 +187,13 @@ Using the standalone `copilot` CLI? Install it as a plugin — see [docs/copilot
 
 Install as a native Codex plugin (Codex CLI v0.122+):
 
+<!-- BEGIN GENERATED CODEX INSTALL -->
 ```bash
-codex plugin marketplace add addyosmani/agent-skills
+codex plugin marketplace add m0r6aN/agent-skills
 codex plugin add agent-skills@agent-skills
+codex plugin add foreman-line@agent-skills # optional
 ```
+<!-- END GENERATED CODEX INSTALL -->
 
 The first command registers the marketplace; the second installs the plugin. Codex reads the root `skills/` directory directly through `.codex-plugin/plugin.json`. Once installed, invoke skills in chat using `@` (e.g., `@spec-driven-development`). See [docs/codex-setup.md](docs/codex-setup.md) for local installation and troubleshooting.
 
@@ -206,9 +205,9 @@ The first command registers the marketplace; the second installs the plugin. Cod
 Install natively with the built-in `cmd skills` command. Command Code clones the repo, discovers every `SKILL.md`, and installs into `.commandcode/skills/`:
 
 ```bash
-cmd skills add addyosmani/agent-skills            # pick skills to install (project)
-cmd skills add addyosmani/agent-skills --global   # install for all projects (~/.commandcode/skills/)
-cmd skills add addyosmani/agent-skills -s spec-driven-development  # install a specific skill
+cmd skills add m0r6aN/agent-skills            # pick skills to install (project)
+cmd skills add m0r6aN/agent-skills --global   # install for all projects (~/.commandcode/skills/)
+cmd skills add m0r6aN/agent-skills -s spec-driven-development  # install a specific skill
 ```
 
 Installed skills show up in the TUI slash menu, e.g. `/spec-driven-development`. See [docs/commandcode-setup.md](docs/commandcode-setup.md).
@@ -232,73 +231,72 @@ Already installed? How you roll the pack out depends on your codebase. The **[Ad
 
 ---
 
-## All 25 Skills
+## Skill catalog
 
-The commands above are entry points. The pack includes 26 skills total — 25 lifecycle skills plus the `using-agent-skills` meta-skill. Each skill is a structured workflow with steps, verification gates, and anti-rationalization tables. You can also reference any skill directly.
+<!-- BEGIN GENERATED CATALOG -->
+### Agent Skills
 
-### Meta - Discover which skill applies
+Version 0.6.9 · 33 skills · Claude Code, Codex
 
-| Skill | What It Does | Use When |
-|-------|-------------|----------|
-| [using-agent-skills](skills/using-agent-skills/SKILL.md) | Maps incoming work to the right skill workflow and defines shared operating rules | Starting a session or deciding which skill applies |
+| Skill | Use |
+|---|---|
+| [accomplish](skills/accomplish/SKILL.md) | Turn an uncertain outcome into a verifiable goal and run a bounded execution or monitoring loop. |
+| [api-and-interface-design](skills/api-and-interface-design/SKILL.md) | Guides stable API and interface design. |
+| [browser-testing-with-devtools](skills/browser-testing-with-devtools/SKILL.md) | Tests in real browsers via Chrome DevTools MCP. |
+| [ci-cd-and-automation](skills/ci-cd-and-automation/SKILL.md) | Automates CI/CD pipeline setup. |
+| [code-review-and-quality](skills/code-review-and-quality/SKILL.md) | Conducts multi-axis code review. |
+| [code-simplification](skills/code-simplification/SKILL.md) | Simplifies code for clarity. |
+| [constraint-driven-development](skills/constraint-driven-development/SKILL.md) | Establishes a project's quality bar as a written contract and stops agents quietly lowering it. |
+| [context-engineering](skills/context-engineering/SKILL.md) | Optimizes agent context setup. |
+| [debugging-and-error-recovery](skills/debugging-and-error-recovery/SKILL.md) | Guides systematic root-cause debugging. |
+| [deprecation-and-migration](skills/deprecation-and-migration/SKILL.md) | Manages deprecation and migration. |
+| [documentation-and-adrs](skills/documentation-and-adrs/SKILL.md) | Owns architecture decision records (ADRs), documenting decisions, alternatives, and rationale. |
+| [doubt-driven-development](skills/doubt-driven-development/SKILL.md) | Challenges consequential assumptions and disputed plans through an independent review. |
+| [frontend-ui-engineering](skills/frontend-ui-engineering/SKILL.md) | Builds production-quality, accessible, responsive user-facing UIs. |
+| [get-app-specs](skills/get-app-specs/SKILL.md) | Extract a canonical application specification from a codebase — features, business rules, requirements, domain canon, and dependencies — each evidence-backed, confidence-labeled, and liveness-checked (does this code actually get triggered?), with open questions surfaced. |
+| [git-workflow-and-versioning](skills/git-workflow-and-versioning/SKILL.md) | Make atomic commits, stage one logical change, and split mixed diffs into reviewable commits. |
+| [go-live-readiness](skills/go-live-readiness/SKILL.md) | Orchestrates a complete go-live readiness assessment for an existing system by sequencing initiative-coordination as the control plane, invoking security-review for security-sensitive surfaces, and dispatching parcel-driven-development only for remediation work surfaced by failed gates or scenarios. |
+| [idea-refine](skills/idea-refine/SKILL.md) | Refines raw ideas into sharp, actionable concepts through structured divergent and convergent thinking. |
+| [incremental-implementation](skills/incremental-implementation/SKILL.md) | Executes the next approved task from an existing plan and implements multi-file features as thin, independently verifiable slices, including feature-flagged rollouts. |
+| [initiative-coordination](skills/initiative-coordination/SKILL.md) | Coordinates multi-agent, multi-session, multi-project initiatives across repositories, services, applications, environments, integration boundaries, release gates, and persisted operational state. |
+| [interview-me](skills/interview-me/SKILL.md) | Extracts what the user actually wants instead of what they think they should want. |
+| [lumber-jack](skills/lumber-jack/SKILL.md) | Inventories Git worktrees and local branches, classifying stale links, dirty worktrees and unpushed commits. |
+| [melt-faces](skills/melt-faces/SKILL.md) | Product experience review |
+| [modernize](skills/modernize/SKILL.md) | Contract-first modernization workflow for rebuilding legacy systems with provable behavioral equivalence. |
+| [observability-and-instrumentation](skills/observability-and-instrumentation/SKILL.md) | Instruments code so production behavior is visible and diagnosable. |
+| [performance-optimization](skills/performance-optimization/SKILL.md) | Optimizes application performance across frontend, backend, queries, and databases. |
+| [planning-and-task-breakdown](skills/planning-and-task-breakdown/SKILL.md) | Breaks work into ordered tasks. |
+| [security-and-hardening](skills/security-and-hardening/SKILL.md) | Build-time secure-coding guardrails. |
+| [security-review](skills/security-review/SKILL.md) | Perform a defensive technical security review of code, configs, containers, IaC, live services, or agentic AI systems. |
+| [shipping-and-launch](skills/shipping-and-launch/SKILL.md) | Prepares production launches. |
+| [source-driven-development](skills/source-driven-development/SKILL.md) | Grounds every implementation decision in official documentation. |
+| [spec-driven-development](skills/spec-driven-development/SKILL.md) | Creates specs before coding. |
+| [test-driven-development](skills/test-driven-development/SKILL.md) | Drives development with tests. |
+| [using-agent-skills](skills/using-agent-skills/SKILL.md) | Discovers and invokes agent skills. |
 
-### Define - Clarify what to build
+### Foreman Line (optional)
 
-| Skill | What It Does | Use When |
-|-------|-------------|----------|
-| [interview-me](skills/interview-me/SKILL.md) | One-question-at-a-time interview that extracts what the user actually wants instead of what they think they should want, until ~95% confidence | The ask is underspecified, or the user invokes "interview me" / "grill me" |
-| [idea-refine](skills/idea-refine/SKILL.md) | Structured divergent/convergent thinking to turn vague ideas into concrete proposals | You have a rough concept that needs exploration |
-| [spec-driven-development](skills/spec-driven-development/SKILL.md) | Write a PRD covering objectives, commands, structure, code style, testing, and boundaries before any code | Starting a new project, feature, or significant change |
-| [constraint-driven-development](skills/constraint-driven-development/SKILL.md) | Interviews you for a quality bar with sane default thresholds, writes CONSTRAINTS.md, places each check by cost, and catches agents silencing checks or skipping tests to get green | No standards are written down, or an agent is producing more than anyone reads |
+Version 0.2.1 · 4 skills · Claude Code, Codex
 
-### Plan - Break it down
+| Skill | Use |
+|---|---|
+| [ai-council](plugins/foreman-line/skills/ai-council/SKILL.md) | Convene an independent multi-model council of dispatched Pi-session seats to audit, review, or judge something, then synthesize their verdicts into an actionable directive. |
+| [foreman-shaping](plugins/foreman-line/skills/foreman-shaping/SKILL.md) | Run a Foreman Line Stage A shaping session - turn a raw idea into linted parcel spec drafts plus a schema-valid ShapingResult handed forward to W1-P2. |
+| [goal](plugins/foreman-line/skills/goal/SKILL.md) | Coordinate goal execution across ratified development parcels and resume an existing Foreman Line goal. |
+| [parcel-driven-development](plugins/foreman-line/skills/parcel-driven-development/SKILL.md) | Execute repo-local development parcels through stable contracts, isolated worktrees, dispatch, verification and closure. |
 
-| Skill | What It Does | Use When |
-|-------|-------------|----------|
-| [planning-and-task-breakdown](skills/planning-and-task-breakdown/SKILL.md) | Decompose specs into small, verifiable tasks with acceptance criteria and dependency ordering | You have a spec and need implementable units |
+### Audit Suite (optional)
 
-### Build - Write the code
+Version 1.2.0 · 5 skills · Claude Code
 
-| Skill | What It Does | Use When |
-|-------|-------------|----------|
-| [incremental-implementation](skills/incremental-implementation/SKILL.md) | Thin vertical slices - implement, test, verify, commit. Feature flags, safe defaults, rollback-friendly changes | Any change touching more than one file |
-| [test-driven-development](skills/test-driven-development/SKILL.md) | Red-Green-Refactor, test pyramid (80/15/5), test sizes, DAMP over DRY, Beyonce Rule, browser testing | Implementing logic, fixing bugs, or changing behavior |
-| [context-engineering](skills/context-engineering/SKILL.md) | Feed agents the right information at the right time - rules files, context packing, MCP integrations | Starting a session, switching tasks, or when output quality drops |
-| [source-driven-development](skills/source-driven-development/SKILL.md) | Ground every framework decision in official documentation - verify, cite sources, flag what's unverified | You want authoritative, source-cited code for any framework or library |
-| [doubt-driven-development](skills/doubt-driven-development/SKILL.md) | Adversarial fresh-context review of every non-trivial decision in-flight - CLAIM → EXTRACT → DOUBT → RECONCILE → STOP, with optional user-authorized cross-model escalation | Stakes are high (production, security, irreversible), working in unfamiliar code, or a confident output is cheaper to verify now than to debug later |
-| [frontend-ui-engineering](skills/frontend-ui-engineering/SKILL.md) | Component architecture, design systems, state management, responsive design, WCAG 2.1 AA accessibility | Building or modifying user-facing interfaces |
-| [api-and-interface-design](skills/api-and-interface-design/SKILL.md) | Contract-first design, Hyrum's Law, One-Version Rule, error semantics, boundary validation | Designing APIs, module boundaries, or public interfaces |
-
-### Verify - Prove it works
-
-| Skill | What It Does | Use When |
-|-------|-------------|----------|
-| [browser-testing-with-devtools](skills/browser-testing-with-devtools/SKILL.md) | Chrome DevTools MCP for live runtime data - DOM inspection, console logs, network traces, performance profiling | Building or debugging anything that runs in a browser |
-| [debugging-and-error-recovery](skills/debugging-and-error-recovery/SKILL.md) | Five-step triage: reproduce, localize, reduce, fix, guard. Stop-the-line rule, safe fallbacks | Tests fail, builds break, or behavior is unexpected |
-
-### Review - Quality gates before merge
-
-| Skill | What It Does | Use When |
-|-------|-------------|----------|
-| [code-review-and-quality](skills/code-review-and-quality/SKILL.md) | Five-axis review, change sizing (~100 lines), severity labels (Nit/Optional/FYI), review speed norms, splitting strategies | Before merging any change |
-| [code-simplification](skills/code-simplification/SKILL.md) | Chesterton's Fence, Rule of 500, reduce complexity while preserving exact behavior | Code works but is harder to read or maintain than it should be |
-| [security-and-hardening](skills/security-and-hardening/SKILL.md) | OWASP Top 10 prevention, auth patterns, secrets management, dependency auditing, three-tier boundary system | Handling user input, auth, data storage, or external integrations |
-| [performance-optimization](skills/performance-optimization/SKILL.md) | Measure-first approach - Core Web Vitals targets, profiling workflows, bundle analysis, anti-pattern detection | Performance requirements exist or you suspect regressions |
-| [melt-faces](skills/melt-faces/SKILL.md) | Blunt, evidence-backed premium and enterprise-grade product teardown (UI, UX, IA, a11y, perf, trust, governance, onboarding, AI value), solo or with up to 10 specialist agents. States exactly what it could and couldn't see; returns what's good, what's broken by urgency, and must-have ideas | Before a launch, demo, or enterprise sale, or whenever you ask "is this premium?" |
-
-### Ship - Deploy with confidence
-
-| Skill | What It Does | Use When |
-|-------|-------------|----------|
-| [git-workflow-and-versioning](skills/git-workflow-and-versioning/SKILL.md) | Trunk-based development, atomic commits, change sizing (~100 lines), the commit-as-save-point pattern | Making any code change (always) |
-| [lumber-jack](skills/lumber-jack/SKILL.md) | Recover stranded work from leftover worktrees into PRs against dev, then delete the worktrees and branches until only the base repo and main remain | Cleaning up stale worktrees, or uncommitted/unpushed code stranded in worktrees |
-| [ci-cd-and-automation](skills/ci-cd-and-automation/SKILL.md) | Shift Left, Faster is Safer, feature flags, quality gate pipelines, failure feedback loops | Setting up or modifying build and deploy pipelines |
-| [deprecation-and-migration](skills/deprecation-and-migration/SKILL.md) | Code-as-liability mindset, compulsory vs advisory deprecation, migration patterns, zombie code removal | Removing old systems, migrating users, or sunsetting features |
-| [documentation-and-adrs](skills/documentation-and-adrs/SKILL.md) | Architecture Decision Records, API docs, inline documentation standards - document the *why* | Making architectural decisions, changing APIs, or shipping features |
-| [observability-and-instrumentation](skills/observability-and-instrumentation/SKILL.md) | Structured logging, RED metrics, OpenTelemetry tracing, symptom-based alerting - instrument as you build | Adding telemetry, or shipping anything that runs in production |
-| [shipping-and-launch](skills/shipping-and-launch/SKILL.md) | Pre-launch checklists, feature flag lifecycle, staged rollouts, rollback procedures, monitoring setup | Preparing to deploy to production |
-
----
+| Skill | Use |
+|---|---|
+| [audit-conductor](plugins/audit-suite/skills/audit-conductor/SKILL.md) | Orchestrates a complete security and compliance audit by first profiling the organization, application, industry, and data types, then determining exactly which frameworks apply and dispatching the security-audit and compliance-audit skills in the right order. |
+| [compliance-audit](plugins/audit-suite/skills/compliance-audit/SKILL.md) | Map an organization or system's posture to named compliance frameworks and attestations — SOC 2, FedRAMP, CMMC, HIPAA/HITRUST, PCI DSS, ISO 27001/27701, NIST 800-53/171, GDPR/CCPA, CSA CCM, ISO 42001 — producing per-framework gap analysis, control matrices, and audit-readiness assessments. |
+| [jira-integration](plugins/audit-suite/skills/jira-integration/SKILL.md) | Create or update Jira issues from structured work items — a remediation plan, audit findings, review action items, or any task list — mapping phases to epics and items to issues with priority, labels, links, and traceable ids, always previewing the full batch before anything is created, and never duplicating issues on re-run. |
+| [remediation-plan](plugins/audit-suite/skills/remediation-plan/SKILL.md) | Turn security/compliance findings, audit results, or any issue backlog into an optimized, phased remediation plan — sequenced by risk reduction per unit effort, dependency order, fix batching (shared root causes), and obligation deadlines, with effort estimates and the findings each item closes. |
+| [security-audit](plugins/audit-suite/skills/security-audit/SKILL.md) | Find vulnerabilities and produce Audit Suite technical findings with pinned module versions, provenance, ownership and risk fields. |
+<!-- END GENERATED CATALOG -->
 
 ## Agent Personas
 
@@ -366,7 +364,7 @@ Every skill follows a consistent anatomy:
 
 ```
 agent-skills/
-├── skills/                            # 26 skills (25 lifecycle + 1 meta)
+├── skills/                            # core plugin skills
 │   ├── interview-me/                  #   Define
 │   ├── idea-refine/                   #   Define
 │   ├── spec-driven-development/       #   Define

@@ -73,3 +73,11 @@ state/
 .env.*
 # one-off audit/run outputs
 .audit/
+
+# Host-managed state and obsolete manually built archives
+/skills/.trash/
+/plugins/.last_inuse_sweep
+/plugins/audit-suite.zip
+/skills/parcel-compiler.zip
+/plugins/foreman-line/skills/ai-council/references/seats.md
+/plugins/foreman-line/skills/ai-council/references/seats*.bak

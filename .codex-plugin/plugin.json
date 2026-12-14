@@ -6,14 +6,14 @@
     "name": "Addy Osmani",
     "url": "https://github.com/addyosmani"
   },
-  "homepage": "https://github.com/addyosmani/agent-skills",
-  "repository": "https://github.com/addyosmani/agent-skills",
+  "homepage": "https://github.com/m0r6aN/agent-skills",
+  "repository": "https://github.com/m0r6aN/agent-skills",
   "license": "MIT",
   "skills": "./skills/",
   "interface": {
     "displayName": "Agent Skills",
     "shortDescription": "Senior-engineer workflows for AI coding agents: spec, plan, build, test, review, ship.",
-    "longDescription": "Agent Skills bundles 24 production engineering workflows from Addy Osmani, covering requirements, planning, implementation, testing, review, and shipping.",
+    "longDescription": "Production engineering workflows covering requirements, planning, implementation, testing, review, and shipping. Based on Addy Osmani’s Agent Skills.",
     "developerName": "Addy Osmani",
     "category": "Productivity",
     "capabilities": [

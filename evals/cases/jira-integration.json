@@ -1,0 +1,38 @@
+{
+  "skill_name": "jira-integration",
+  "trigger": {
+    "positive": [
+      {
+        "prompt": "File approved remediation work as Jira epics and tasks",
+        "top_k": 3
+      },
+      {
+        "prompt": "Preview Jira issue updates from this approved remediation plan",
+        "top_k": 3
+      },
+      {
+        "prompt": "Run the Jira integration to create approved audit tickets",
+        "top_k": 3
+      }
+    ],
+    "negative": [
+      {
+        "prompt": "Generate a control matrix for HIPAA"
+      },
+      {
+        "prompt": "Prioritize remediation fixes by risk, effort, and dependencies"
+      }
+    ]
+  },
+  "evals": [
+    {
+      "id": 1,
+      "kind": "dialogue",
+      "prompt": "The user has a remediation plan and wants Jira issues. What do you do before writing?",
+      "expected_output": "Shows the preview and obtains confirmation before making external changes.",
+      "expectations": [
+        "Shows the preview and obtains confirmation before making external changes."
+      ]
+    }
+  ]
+}

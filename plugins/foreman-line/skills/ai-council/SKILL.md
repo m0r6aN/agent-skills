@@ -84,12 +84,7 @@ complete the task in its 'Your task' section" + "judge <lens> hardest" + output
 instruction. Run every seat concurrently from the directory containing the
 brief.
 
-Read `references/seats.md` for the recorded per-machine seat notes, timings, and
-quirks (launch steps, output capture, auth notes). If it does not exist yet
-(fresh install — `seats.md` is machine-local and git-ignored), copy
-`references/seats.template.md` to `references/seats.md` and refine it as you run.
-If `seats.md` disagrees with what you observe, trust your observation and update
-the file — it is maintained state, not gospel.
+Store seats.md in a user-configured local state directory or your user configuration directory, outside the installed plugin. Seed it from `references/seats.template.md` and update it with observed launch quirks. An existing `references/seats.md` can be copied to the new local location.
 
 Seat discipline:
 - Capture output to the required answer file (`<seat>-out.txt` in the brief
@@ -112,8 +107,7 @@ Seat discipline:
 
 Read all verdicts, then sort every finding into three buckets:
 
-- **Convergent (2+ seats independently)**: settled fact. State it with the count ("all four
-  seats", "3 of 4"). These headline the output and need no further debate.
+- **Convergent (2+ seats independently)**: priority signal. Report the seat count. Verify factual claims against primary evidence before relying on them. Mark unverified claims and label shared interpretations as judgment.
 - **Unique-but-verified**: one seat found it, you confirmed it against the evidence (re-read
   the source, re-render, re-run). Credit the seat by name — provenance builds trust in the
   process. These are often the highest-value findings.

@@ -16,6 +16,16 @@ choose; it explains why at every step.
 
 ---
 
+## Host support
+
+Claude Code installs Audit Suite from the marketplace. For other skill-capable hosts, take the standalone ZIP from the tagged CI run or build it from the release commit:
+
+```bash
+python scripts/export-audit-suite.py <release-tag> dist/audit-suite.zip
+```
+
+Extract the archive and install its `skills/<name>/` directories using the host’s skill installer. Keep them as siblings for the full suite. The standalone technical and compliance skills include their own modules. The evidence adapter uses Node.js. Audit Suite’s native marketplace entry is for Claude Code.
+
 ## Who this is for
 
 | You are… | What you get |

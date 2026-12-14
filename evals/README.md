@@ -84,3 +84,11 @@ Every skill ships with an eval file. When you add `skills/<name>/`, add `evals/c
 ## Metrics to watch
 
 The Tier-2 run prints a **trigger rank-1 rate** (share of positive prompts that rank their skill first, not merely top-k). CI runs with `--min-rank1 80`, leaving useful headroom below the checked-in 86% baseline so an unrelated description edit does not immediately turn CI red. Raise the floor as routing improves; never lower it to make a regression pass. Falling numbers mean descriptions are drifting toward each other. The collision check errors at ≥75% pairwise description similarity and warns at ≥50%. Known description-vocabulary gaps surfaced by these evals are tracked in [#351](https://github.com/addyosmani/agent-skills/issues/351).
+
+The deterministic runner defaults to the root catalog. Install the parser with
+`npm ci` in `scripts/` first. Use `--plugins agent-skills,foreman-line,audit-suite`
+to score the combined catalog, or pass a single plugin to check a standalone
+installation. A negative test with `when_installed` runs only when that plugin is
+selected, so it can assert an optional provider’s precedence.
+
+Regenerate the manifest-derived indexes with `node scripts/generate-catalog.js`.

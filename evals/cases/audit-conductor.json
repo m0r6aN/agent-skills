@@ -1,0 +1,38 @@
+{
+  "skill_name": "audit-conductor",
+  "trigger": {
+    "positive": [
+      {
+        "prompt": "Profile our organization and have Audit Suite recommend audit modules",
+        "top_k": 3
+      },
+      {
+        "prompt": "Consolidate the security and compliance audit reports as audit conductor",
+        "top_k": 3
+      },
+      {
+        "prompt": "Choose applicable scan modules and dispatch the audit specialists",
+        "top_k": 3
+      }
+    ],
+    "negative": [
+      {
+        "prompt": "Review this Dockerfile for vulnerabilities"
+      },
+      {
+        "prompt": "Write Jira issues from an approved remediation list"
+      }
+    ]
+  },
+  "evals": [
+    {
+      "id": 1,
+      "kind": "dialogue",
+      "prompt": "The requester asks for an audit but has no chosen scope. What is the first deliverable?",
+      "expected_output": "Profiles the target and recommends applicable modules before dispatch.",
+      "expectations": [
+        "Profiles the target and recommends applicable modules before dispatch."
+      ]
+    }
+  ]
+}

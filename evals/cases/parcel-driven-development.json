@@ -1,0 +1,38 @@
+{
+  "skill_name": "parcel-driven-development",
+  "trigger": {
+    "positive": [
+      {
+        "prompt": "Dispatch isolated development parcels into separate repo-local worktrees",
+        "top_k": 3
+      },
+      {
+        "prompt": "Run this approved parcel through verification and closure",
+        "top_k": 3
+      },
+      {
+        "prompt": "Plan parallel implementation parcels with stable contracts and serialized integration",
+        "top_k": 3
+      }
+    ],
+    "negative": [
+      {
+        "prompt": "Own the cross-repository initiative state and release gates"
+      },
+      {
+        "prompt": "Assess us against HIPAA"
+      }
+    ]
+  },
+  "evals": [
+    {
+      "id": 1,
+      "kind": "dialogue",
+      "prompt": "A parcel spans two repositories with an existing initiative owner. What records do you update?",
+      "expected_output": "Returns track and scenario evidence to the coordinator for the single authoritative gate record.",
+      "expectations": [
+        "Returns track and scenario evidence to the coordinator for the single authoritative gate record."
+      ]
+    }
+  ]
+}

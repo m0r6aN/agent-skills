@@ -1,6 +1,6 @@
 ---
 name: incremental-implementation
-description: Implements multi-file features as thin, independently verifiable slices, including feature-flagged rollouts. Use when changing more than one file, writing a large amount at once, or a task feels too big to land in one step.
+description: Executes the next approved task from an existing plan and implements multi-file features as thin, independently verifiable slices, including feature-flagged rollouts. Use when changing more than one file, writing a large amount at once, or a task feels too big to land in one step.
 ---
 
 # Incremental Implementation

@@ -1,25 +1,25 @@
 ---
 name: parcel-driven-development
-description: Reusable methodology for coordinating multi-agent, multi-session, and multi-project development through contract-first parcels, initiative-level coordination, persisted state, integration readiness, and release gate discipline. Use when a feature or initiative is too large for one agent to ship end-to-end, when work spans multiple sessions or repositories, when integration boundaries matter, or when external stakeholders, security review, UAT, or release readiness require consistent evidence.
+description: Execute repo-local development parcels through stable contracts, isolated worktrees, dispatch, verification and closure. Use for parallel implementation parcels or when a feature needs independently reviewable slices and serialized integration.
 ---
 
 > **Pantheon:** Apply the complete [current OM-PAN-001 mandate](../../docs/standing-mandates/OM-PAN-001.md#current-authority-and-delegated-decisions) (EX14/DA001/D007) to every affected step. Its exact authority, conditional financial activation and evidence gates govern; generic rules below remain unchanged for other goals.
 
 # Parcel-Driven Development Skill
 
-A methodology for shipping large features and multi-project initiatives by composing small, isolated, agent-built parts against stable contracts, with coordinator-owned sequencing, persistent state, integration readiness, and release gate discipline.
+Use isolated, independently reviewable parcels to build against stable contracts and produce verification evidence.
 
 
 ## Core Principle
 
 > Prefer contract-first, parcel-sized development. Agents produce isolated, testable parts against stable interfaces. Coordination happens through contracts, initiative state, dependency graphs, integration surfaces, verification evidence, and merge discipline, not through agents negotiating with each other.
 
-The coordinator (also called parcel owner, tech lead, feature owner or initiative owner) owns contracts, dependencies, scope, integration sequencing, persistent state, release gates and product-decision escalation across repositories, services, environments and evidence. Agents master their assigned contract, verify only permitted work and hand it off. **Read and enforce [The Hard Rules](#the-hard-rules), all applicable phases and [Review Workflow](#review-workflow) before dispatch or implementation.**
+The parcel coordinator owns repo-local contracts, dependencies, isolation, verification and integration. Initiative Coordination owns cross-repository state and release decisions. Agents master their assigned contract, verify only permitted work and hand it off. **Read and enforce [The Hard Rules](#the-hard-rules), all applicable phases and [Review Workflow](#review-workflow) before dispatch or implementation.**
 
 
 ## Mental Model
 
-Unit tests prove parts; integration scenarios prove boundaries; release gates prove readiness; evidence artifacts prove claims. **Apply the complete [Integration Scenario Matrix](#integration-scenario-matrix), [Security Gate Orchestration](#security-gate-orchestration), [Release Gates](#release-gates) and [Persistence Layer](#persistence-layer).**
+Unit tests prove parts; integration scenarios prove boundaries; release gates prove readiness; evidence artifacts prove claims. Use the [coordination contract](references/coordination-contract.md) for cross-repository decisions.
 
 
 ## When to Use This Skill
@@ -45,10 +45,7 @@ Do NOT use this skill when:
 
 ## Modes
 
-**Repo-Local Parcel Mode** applies to one repository or tightly bounded project. **Multi-Project Initiative Mode** applies across repositories, services, applications, environments or integration boundaries (including Keon public surfaces, gateway, Runtime, memory/receipts, control planes and proof artifacts).
-
-In either mode, **read and perform [Phase -1](#phase--1-repo-and-project-discovery) through [Phase 5](#phase-5-hardening-and-release-readiness)**: discovery, contracts PR, vertical spike, parcel specs/worktrees/branches/reviews/merges and verification. Multi-Project mode additionally requires the complete [Multi-Project Initiative Artifacts](#multi-project-initiative-artifacts), [Persistence Layer](#persistence-layer), integration/environment/security/release sections and [Session Handoff](#session-handoff). These are coordinator responsibilities, not optional references.
-
+Use Repo-Local Parcel Mode by default and perform discovery through verification for the repository. When a parcel belongs to a multi-project initiative, read the [coordination contract](references/coordination-contract.md), use the coordinator’s existing track and gate records, and return parcel evidence by ID. When the optional `initiative-coordination` skill is available, use its workflow for initiative ownership.
 
 ## Vocabulary
 
@@ -171,36 +168,6 @@ Suggested targets:
 
 A wave is done when its exit criteria are checkable as true, not when a duration expires.
 
-## Phase -2: Initiative Classification
-
-Before repo discovery, decide whether this is Repo-Local Parcel Mode or Multi-Project Initiative Mode.
-
-Ask:
-
-- Does this touch more than one repository?
-- Does it cross service, auth, tenant, data, deployment, or public proof boundaries?
-- Does success require an end-to-end scenario?
-- Does release readiness depend on more than one project track?
-- Will multiple agent sessions need to resume state over time?
-- Is security review required for any boundary?
-- Would a merged PR still be insufficient to prove the initiative is done?
-
-If yes to any of these, use Multi-Project Initiative Mode.
-
-Output:
-
-```md
-# Initiative Classification
-
-Mode: <Repo-Local Parcel Mode | Multi-Project Initiative Mode>
-Reason:
-Scope:
-Primary tracks:
-Primary integration surfaces:
-Required gates:
-Persistence required: <yes/no>
-```
-
 ## Phase -1: Repo and Project Discovery
 
 Before writing strategy or parcels, the coordinator inspects the target repo or project set to ground the methodology in real constraints.
@@ -220,7 +187,7 @@ Mandatory discovery items per repo:
 
 Output is a **Repo Constraints** section attached to the initiative or strategy doc.
 
-For Multi-Project Initiative Mode, produce one Repo Constraints section per project track.
+For initiative work, deliver the repository’s constraints with the track ID.
 
 ## Phase 0: Initiative Strategy
 
@@ -264,7 +231,7 @@ Critical principles:
 - **No UI wiring.** Contracts ship without broad consumers.
 - **No silent cross-project contract drift.** If a contract is consumed across projects, the owner and version must be explicit.
 
-For Multi-Project Initiative Mode, contracts include:
+For initiative work, apply the named cross-project contract versions. Relevant contract types include:
 
 - Internal TypeScript/C# contracts
 - API request/response contracts
@@ -306,7 +273,7 @@ Once primitive parcels are merged, assembly parcels wire them together.
 
 Assembly parcels usually touch shared integration files, so they sequence rather than parallelize.
 
-For Multi-Project Initiative Mode, integration parcels validate cross-project behavior.
+Integration parcels exercise the scenarios assigned by the initiative coordinator.
 
 Integration parcels should define:
 
@@ -347,103 +314,9 @@ Hardening areas:
 
 This phase should not become a feature expansion swamp. If hardening reveals missing product functionality, create a new parcel or new initiative.
 
-## Multi-Project Initiative Artifacts
+## Cross-repository handoff
 
-In Multi-Project Initiative Mode, produce these artifacts:
-
-```text
-docs/INITIATIVES/<initiative-id>/
-  STRATEGY.md
-  TRACKS.md
-  INTEGRATION-SURFACES.md
-  SCENARIOS.md
-  ENVIRONMENTS.md
-  SECURITY-GATES.md
-  RELEASE-GATES.md
-  EVIDENCE.md
-  DECISIONS.md
-  RISKS.md
-  SESSION-HANDOFFS.md
-  PARCELS.md
-```
-
-If a persistence layer is used, these markdown files may be generated views. The database remains the source of operational truth.
-
-## Persistence Layer
-
-Markdown is reviewable state, not durable operational state.
-
-For multi-session or multi-project work, maintain a local coordinator database. SQLite is the default unless the initiative requires shared multi-user access.
-
-Recommended local structure: `.coordinator/coordinator.db`, `.coordinator/initiative.config.json`, and `.coordinator/generated/` containing **all filenames in [Multi-Project Initiative Artifacts](#multi-project-initiative-artifacts)**. Read that complete list when creating or regenerating these views.
-
-The database tracks initiatives, projects, repositories, tracks, integration surfaces, contracts, parcels, parcel dependencies, worktrees, branches, pull requests, verification runs, integration scenarios, scenario runs, decisions, risks, blockers, security findings, release gates, evidence artifacts, agent sessions, and session handoffs.
-
-> **Schema:** The canonical SQLite schema is defined and owned by the `initiative-coordination` skill. Parcel-driven-development extends the base schema with the `parcels` and `parcel_dependencies` tables below. Use IC's base schema as the starting point and add these tables alongside it.
-
-```sql
--- PDD-specific tables (add to the IC base schema)
-
-CREATE TABLE parcels (
-  id TEXT PRIMARY KEY,
-  initiative_id TEXT NOT NULL,
-  project_id TEXT NOT NULL,
-  track_id TEXT,
-  wave TEXT NOT NULL,
-  name TEXT NOT NULL,
-  branch TEXT NOT NULL,
-  worktree_path TEXT NOT NULL,
-  status TEXT NOT NULL,
-  collision_risk TEXT NOT NULL,
-  pr_url TEXT,
-  assigned_agent TEXT,
-  FOREIGN KEY (initiative_id) REFERENCES initiatives(id),
-  FOREIGN KEY (project_id) REFERENCES projects(id),
-  FOREIGN KEY (track_id) REFERENCES tracks(id)
-);
-
-CREATE TABLE parcel_dependencies (
-  parcel_id TEXT NOT NULL,
-  depends_on_parcel_id TEXT NOT NULL,
-  PRIMARY KEY (parcel_id, depends_on_parcel_id),
-  FOREIGN KEY (parcel_id) REFERENCES parcels(id),
-  FOREIGN KEY (depends_on_parcel_id) REFERENCES parcels(id)
-);
-```
-
-The schema is intentionally boring. Boring persistence is good. The coordinator does not need a cathedral. It needs a ledger.
-
-## Integration Surface Template
-
-> **Canonical definition:** The full integration surface template — including producer, consumer, contract, positive/negative/failure scenarios, auth boundary, data classification, required evidence, environment coverage, security gate status, and release blocking fields — is defined and owned by the `initiative-coordination` skill.
->
-> When filling out an integration surface in a PDD initiative, use the template from IC. PDD parcels reference surface IDs; they do not redefine the surface structure.
-
-## Integration Scenario Matrix
-
-> **Canonical definition:** The integration scenario matrix — including scenario ID, tracks, surface, environment, positive/negative type, required evidence, and status — is defined and owned by the `initiative-coordination` skill (Phase 2: Contract and Scenario Planning).
->
-> PDD's parcel specs reference scenario IDs. PDD does not maintain a separate scenario matrix schema.
-
-## Environment Readiness Matrix
-
-> **Canonical definition:** The environment readiness matrix — including environment, purpose, required scenarios, deployment, secrets realm, and status — is defined and owned by the `initiative-coordination` skill.
->
-> Key rules (from IC): local passing does not imply staging passing; staging passing does not imply production safety; production release requires explicit release gates; tenant and environment/data realm must be tracked separately for tenant-aware systems.
-
-## Security Gate Orchestration
-
-This skill does not replace a security review skill. The `security-review` skill performs the actual analysis.
-
-> **Canonical definition:** The security gate template, gate map, security-sensitive surface list, and waiver rules are defined and owned by the `initiative-coordination` skill (Phase 5: Security and Release Gates).
->
-> PDD's responsibility: parcel specs identify whether a security gate applies (`Security Gate` field in the parcel spec) and parcel agents produce any required security evidence. The gate itself is tracked in IC's gate map. A parcel with a security gate requirement cannot be considered release-ready until IC records the gate as passed.
-
-## Release Gates
-
-> **Canonical definition:** The release gate checklist, gate template, and gate vocabulary are defined and owned by the `initiative-coordination` skill (Phase 5: Security and Release Gates).
->
-> PDD's responsibility: each parcel spec declares whether it is release-blocking (`Release Gate` field), and parcel agents must produce the required evidence before a gate can be marked passing. PDD does not define gate structure; it supplies evidence to IC's gate checklist.
+Apply the [coordination contract](references/coordination-contract.md). Populate the parcel’s track, surface, scenario and gate references with the coordinator’s IDs. Return verification evidence, affected candidate and unresolved gaps to the coordinator. Repo-local parcels use their spec and parcel index for status and verification.
 
 ## Parcel Shape Guidance
 
@@ -776,7 +649,7 @@ A parcel that passes gets merged quickly so downstream parcels can rebase.
 
 - Wave1 foundation: after contracts and vertical spike merge, [Phase3](#phase-3-parallel-parcel-dispatch) governs parallel-safe primitive parcels with separate sessions/worktrees/branches. Review and merge as they complete; the rebase queue orders collision-risk work.
 - Wave2 assembly: [Phase4](#phase-4-assembly-and-integration) governs one wiring parcel per integration/app surface, consuming Wave1 outputs and serializing shared integration files.
-- Integration: after relevant implementation merges, apply [Phase4](#phase-4-assembly-and-integration) and [Environment Readiness Matrix](#environment-readiness-matrix); run boundary scenarios, capture evidence and track environment-specific results. Local success is not staging success.
+- Integration: after relevant implementation merges, apply [Phase4](#phase-4-assembly-and-integration) and [Environment Readiness Matrix](references/coordination-contract.md); run boundary scenarios, capture evidence and track environment-specific results. Local success is not staging success.
 - Wave3 hardening: [Phase5](#phase-5-hardening-and-release-readiness) governs error/denial states, telemetry, accessibility, tenant boundaries and supportability; use lower parallelism and higher care, often with direct coordinator involvement.
 - Release gate pass: freeze feature expansion; verify release/security gates, integration scenarios, evidence artifacts and public claims; produce the release candidate summary.
 
@@ -834,7 +707,7 @@ A parcel that passes gets merged quickly so downstream parcels can rebase.
 
 ## Anti-Patterns to Avoid
 
-**Read and enforce [The Hard Rules](#the-hard-rules), [When Things Go Wrong](#when-things-go-wrong), [Branch and Worktree Hygiene](#branch-and-worktree-hygiene), [Persistence Layer](#persistence-layer) and [Environment Readiness Matrix](#environment-readiness-matrix).** Together they prohibit scope expansion, silent contracts, fake integration passes, treating merged PRs as initiative completion, invisible security dependencies, chat-only state, unmodeled staging configuration/secrets/ingress/tenant/deployment assumptions, unsupported public claims, permanent integration branches and independent agent architecture negotiation.
+**Read and enforce [The Hard Rules](#the-hard-rules), [When Things Go Wrong](#when-things-go-wrong), [Branch and Worktree Hygiene](#branch-and-worktree-hygiene), [Persistence Layer](references/coordination-contract.md) and [Environment Readiness Matrix](references/coordination-contract.md).** Together they prohibit scope expansion, silent contracts, fake integration passes, treating merged PRs as initiative completion, invisible security dependencies, chat-only state, unmodeled staging configuration/secrets/ingress/tenant/deployment assumptions, unsupported public claims, permanent integration branches and independent agent architecture negotiation.
 
 
 ## Output Artifacts From This Skill
@@ -865,69 +738,6 @@ For multi-project initiatives, also produce:
 10. Decision Log
 11. Risk Register
 12. Cross-project Release Candidate Summary
-
-## Keon Example: RC Integration Readiness
-
-Example initiative:
-
-```text
-Initiative: Keon RC Integration Readiness
-
-Goal:
-Prove that the Keon public surfaces, Control cockpit, Collective cognition layer, MCP Gateway, Runtime, and Cortex work together across intended boundaries with security-relevant denial paths, receipt evidence, tenant/environment separation, and release-ready verification.
-```
-
-Primary tracks:
-
-```text
-keon-systems-web
-Keon.MCPGateway
-Keon.Runtime
-Keon.Cortex
-Keon.Collective
-Keon.Control
-Deployment / Azure
-Security review
-Evidence / documentation
-```
-
-Primary integration surfaces:
-
-```text
-Public web proof page -> MCP Gateway live check
-MCP Gateway -> Runtime governed execute
-Runtime -> Cortex receipt write/read
-Collective -> GovernedIntentHandoff
-Control -> tenant/environment provisioning
-Public proof fixtures -> verifier/evidence contract
-```
-
-Primary release gates:
-
-```text
-Contract map complete
-Integration scenario matrix complete
-Local integration passing
-Staging integration passing
-Security gates complete
-Evidence pack/proof claims aligned
-Tenant/environment separation verified
-Production exposure reviewed
-Release candidate approved
-```
-
-Example integration scenarios:
-
-```text
-Live proof check denies unauthorized OpenClaw command
-Gateway refuses malformed or unauthenticated request
-Runtime denies unauthorized governed effect
-Runtime writes denial receipt to Cortex
-Cortex receipt can be retrieved/replayed without mutation
-Collective produces handoff but cannot execute directly
-Control provisions tenant environment without cross-realm data promotion
-Public proof page does not claim live verification when static fixture is used
-```
 
 ## Final Notes
 

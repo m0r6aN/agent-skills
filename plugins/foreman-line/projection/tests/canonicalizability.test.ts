@@ -29,7 +29,7 @@ test('AC10: the projected payload round-trips byte-stable through parse/serializ
 test('AC10: no source module imports receipts/, parcel-compiler, or any hashing/canonicalization code, and no receipt is minted', () => {
   const forbidden = [
     /from '[^']*receipts\//,
-    /from '[^']*skills\/parcel-compiler/,
+    /from '[^']*(?:skills|contributors)\/parcel-compiler/,
     /from 'node:crypto'/,
     /createHash/,
     /rfc8785/i,

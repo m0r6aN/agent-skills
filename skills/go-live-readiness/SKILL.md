@@ -237,6 +237,8 @@ Output: `docs/INITIATIVES/<initiative-id>/FINAL-HANDOFF.md`
 
 ## Remediation Loop
 
+Foreman Line is optional. If `parcel-driven-development` is unavailable, finish the assessment and deliver scoped remediation items with evidence and acceptance checks; leave remediation execution pending.
+
 If Phase A-4 or A-5 surfaces failing scenarios or security gate failures:
 
 1. Coordinator creates a remediation work item for each gap

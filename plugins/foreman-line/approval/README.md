@@ -101,7 +101,7 @@ clobber.
 ## Vendored canonicalization — parity-pinned, never imported cross-plugin
 
 The shipped `receipts` (W0-P4) package exports no canonicalizer or hasher
-by design; its authority is `skills/parcel-compiler/tool/src/receipts/canonical.ts`
+by design; its authority is `contributors/parcel-compiler/tool/src/receipts/canonical.ts`
 + `util/hash.ts`, cited by reference only. This package vendors a minimal
 `src/canonical.ts` (RFC 8785 object-key sort, no whitespace) + `src/hash.ts`
 (`sha256Hex` via `node:crypto`) — never imports pcc internals, never

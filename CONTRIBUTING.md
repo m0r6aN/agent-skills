@@ -126,3 +126,7 @@ freeform write-up.
 ## License
 
 By contributing, you agree that your contributions will be licensed under the MIT License.
+
+## Parcel Compiler scaffold
+
+Develop the [contributor-only scaffold](contributors/parcel-compiler/WORKFLOW.md) under `contributors/parcel-compiler`. Run `npm ci` and `npm test` from its `tool` directory. Restore operational discovery only after a fixture compiles a parcel and verifies its resulting evidence end to end.

@@ -1,15 +1,13 @@
 ---
 name: lumber-jack
-description: Recovers leftover, stale, or abandoned git worktrees across one repo or a whole parent folder of repos: starts with a read-only dry-run report, repairs worktrees broken by a moved repo, rescues uncommitted or unpushed work as pull requests against the dev branch, then deletes worktrees and branches whose work is safely on the remote so only the base repo and the main branch remain locally. Use when a repo or folder of repos has leftover or stale worktrees or branches, when uncommitted or unpushed code is stranded in a worktree, when the daily repo-hygiene report lists items it skipped, or when asked to return repositories to just their base checkout and main branch.
+description: Inventories Git worktrees and local branches, classifying stale links, dirty worktrees and unpushed commits. Use when asked for a read-only worktree report or explicitly requested recovery and cleanup across one repo or a folder of repositories.
 ---
 
 # Lumber Jack - Worktree Recovery and Cleanup
 
 ## Overview
 
-Lumber jack takes repositories littered with leftover worktrees and branches - from agent sessions, parallel branches, abandoned experiments - and finishes the job safely. It reports first, rescues every piece of outstanding work as a pull request against `dev`, then removes worktrees and branches so only the base repo and the `main` branch exist locally.
-
-The invariant behind every step: **nothing is deleted unless its work is on the remote.** Work that is already committed and pushed may be deleted without a PR. Work lumber jack has to rescue (uncommitted or unpushed) is deleted only after it is committed, pushed, and attached to a PR.
+Start with a read-only inventory. Recovery and cleanup are separate actions and require explicit intent for the affected repositories and items. Preserve every piece of local work until remote reachability is proven and, for rescued work, a recovery PR exists.
 
 ## Relationship to the daily repo-hygiene script
 
@@ -36,67 +34,42 @@ Resolution order:
 
 Confirm the targets before touching anything: `Operating on <n> repos under <target>: <names>`.
 
-"main" in this skill means each base repo's **default branch** (`git symbolic-ref --short refs/remotes/origin/HEAD` gives `origin/<name>`; fall back to `origin/main`, then `origin/master`). If it is not literally `main`, that branch plays main's role in the end state.
+Resolve the recovery PR base from the user's instruction or the repository's documented configuration. Otherwise use the remote's advertised default branch (`git ls-remote --symref origin HEAD`). Verify the base exists with `git ls-remote --heads origin refs/heads/<base>`. If it is missing or unclear, report the blocker and preserve local work. Creating a shared base branch requires explicit authorization for its name and starting commit.
 
 ## Process
 
 ### 0. Preflight per repo
 
 1. **Ownership check.** Run `git -C <repo> status`. If it fails with `detected dubious ownership`, the folder is owned by another account (commonly `BUILTIN\Administrators` on Windows). Do not silently bypass it. Report it and ask the user which fix they want: add the repo to `safe.directory` in their global git config (`git config --global --add safe.directory <path-with-forward-slashes>`), or take ownership of the folder. Linked worktrees living outside the repo folder can need their own `safe.directory` entry too. Skip the repo until it is resolved.
-2. **Fetch.** `git -C <repo> fetch --all --prune` with `GIT_TERMINAL_PROMPT=0` so a credential prompt fails fast instead of hanging. If fetch fails, report the error and skip the repo - every later check depends on fresh remote refs.
+2. **Remote evidence.** Inspect advertised refs with `git ls-remote --symref origin HEAD` and `git ls-remote --heads origin` if needed. Inventory may use cached remote-tracking refs but must label them as cached. Fetch fresh refs only after recovery or cleanup is authorized, before claiming remote reachability.
 
-### 1. Dry run: inventory and classification report (read-only)
+### 1. Inventory every worktree
 
-Nothing in this step changes anything. From each base repo run `git worktree list --porcelain`. Worktrees can live anywhere - a sibling `<repo>-worktrees/` directory, `.claude/worktrees/`, another drive - so the porcelain list, not a directory listing, is the authoritative inventory. Record for each entry: path, HEAD, branch (or `detached`). The base worktree is never removed. Also list local branches with no worktree: `git for-each-ref --format='%(refname:short)' refs/heads`.
+From the base repo run `git worktree list --porcelain`. Record each path, HEAD, branch (or detached), and any `locked` or `prunable` marker and reason. Keep the base worktree. Skip locked, prunable, unavailable, or possibly active checkouts **and their branches**; report why. Never unlock, prune, or treat a missing directory as proof of abandonment. Compare with `git branch --list` to find branches with no registered worktree.
 
-Classify every non-base worktree and every local branch without a worktree:
+### 2. Classify before changing anything
 
-- **Missing** - the worktree path no longer exists on disk. Safe to drop the record with `git worktree prune`.
-- **Broken link** - the path exists but `git -C <path> status` fails with `not a git repository: <old-path>/.git/worktrees/...`. This happens when the base repo was moved (for example from `D:\Repos\keon-omega` to `D:\Repos\keon-army`). See step 2. **A failed status is never "clean".**
-- **Uncommitted work** - `git status --porcelain` is non-empty. Untracked files count; they are work.
-- **Unpushed work** - commits reachable from `HEAD` but not from any remote-tracking ref: `git log HEAD --not --remotes`. Do not use `--branches` here; it includes unrelated local branches.
-- **Detached HEAD** - the commits have no branch; recovery uses `recovery/<worktree-dir-name>-<YYYYMMDD>`.
-- **Clean and fully pushed** - status is empty *and* exits 0, and `git branch -r --contains <head-sha>` lists at least one remote ref. Deletable without a PR.
-- **Branch without a worktree** - same tests against the branch tip: fully pushed means deletable; unpushed means rescue.
+- In each eligible worktree inspect `git status --porcelain=v1 --untracked-files=all --ignored`. Distinguish staged and unstaged tracked changes, untracked files, and ignored paths. Ignored does not mean disposable. If anything looks sensitive or its disposition is unclear, stop for that item **before staging, committing, pushing, or removing it**. Report paths, never contents. Leave its index and files intact pending a decision.
+- In inventory, label cached remote-tracking refs as cached. Fetch fresh origin refs only after recovery or removal is authorized. For each eligible HEAD (including branch-only refs), check its own upstream with `git log @{upstream}..HEAD` in its worktree, or use `git log <sha> --not --remotes`. Do not use `--branches`; it includes unrelated local commits. Clean or pushed is not the same as reviewed.
+- Inventory existing PRs for each branch, including closed ones, and classify by the commit gate in step 4. Produce the table (path/branch, SHA, outstanding work, PR or blocker, intended action) before recovery. Never stage or clean the base checkout. Stop at inventory by default. Continue only with authorized actions. For explicitly authorized repairs of a known moved repository, use `git worktree repair <path>`, then repeat classification.
 
-Produce the classification table for every repo and show it to the user before changing anything. If the user asked only for a report, stop here.
+### 3. Rescue eligible work
 
-### 2. Repair broken worktree links
+1. For detached work, first switch to a new, unused recovery branch at its HEAD. If a path has different staged and unstaged versions, keep the checkout for separate recovery rather than overwriting the staged snapshot. Otherwise stage only reviewed, publishable paths, e.g. `git add -- <paths>`. Review the *whole* staged path list with `git diff --cached --name-status`, including previously staged files. Commit with a descriptive message and record the resulting tip. Do not force-add ignored files.
+2. Verify the configured or advertised PR base before pushing. Create a missing shared branch only with explicit authorization for its name and starting SHA. Use a create-only lease with an empty expected remote value.
+3. Push the reviewed tip without force. When recovering work on a protected base branch, push the tip to a new recovery ref and keep the original branch untouched.
+4. Reuse a qualifying PR or open one with `gh pr create --draft --base <base> --head <remote-branch>`. If PR lookup/creation is blocked, record the exact blocker and branch, plus a compare URL only if the host actually supports it. Keep the item locally.
 
-For each broken-link worktree, run from the **current** base repo: `git -C <repo> worktree repair <worktree-path>`. Repair only rewrites the link files between the repo and the worktree; it deletes nothing. Then re-run `git -C <worktree-path> status --porcelain` and reclassify. If status still fails (often a `dubious ownership` error on the worktree folder itself - see step 0), keep the worktree and report it as unresolved.
+### 4. Verify the commit before deleting anything
 
-### 3. Rescue outstanding work (per worktree or branch with uncommitted or unpushed work)
+Require explicit removal intent. Apply the same gate to worktrees and branch-only refs. Record the full SHA to rescue. Verify both:
 
-1. **Commit uncommitted changes** in the worktree: `git add -A`, then commit with a message describing what `git status` showed, e.g. `recover: preserve the reporting export notes`. The recovery commit is the durable record of the rescued work - make it informative.
-2. **Push the branch** (create `recovery/<name>` first if the worktree was detached): `git push -u origin <branch>`.
-3. **Ensure `dev` exists on the remote** - PRs target it. `git fetch origin`; if `origin/dev` is missing, create it from the default branch: `git push origin <default>:dev`. If a local `dev` exists with commits missing from `origin/dev`, push it instead of overwriting.
-4. **Open the PR**: `gh pr create --base dev --head <branch> --title "<summary>" --body "Recovered from worktree <path>: <what was outstanding>"`. Record the PR URL.
-   If `gh` is missing, unauthenticated, or the remote has no hosting provider: report the exact blocker and the compare URL (`<remote>/compare/dev...<branch>`). Never invent PR URLs. Do not delete this worktree or branch - it stays until its PR exists.
+- A freshly fetched origin ref contains that SHA (`git branch -r --contains <sha>`).
+- The provider identifies an **open or merged** PR for the intended repository, head branch/repository and the verified base, with **head SHA equal to the rescued SHA**. For GitHub, inspect `gh pr view <number> --json url,state,baseRefName,headRefName,headRepositoryOwner,headRepository,headRefOid`. Record the PR URL and verified SHA. A PR URL, a matching branch name, a closed-unmerged PR, or a merged PR for a previous tip is not proof. A newer pushed tip needs its own qualifying handoff; otherwise keep it.
 
-### 4. Delete what is safely on the remote
+Immediately before removal, re-read the worktree registration, branch and HEAD, and repeat the full status check including ignored paths. Stop and reclassify on any change, unresolved files, lock, or failed check. Only then run `git worktree remove <path>` (never force). Before `git branch -d <branch>`, re-read its tip and verify it is still the proven SHA and no worktree uses it. Keep the branch if Git refuses. Do not run repository-wide prune as part of per-item cleanup.
 
-Deletion gates:
-
-- **Already clean and fully pushed before this run** (never needed rescuing): deletable once remote reachability is proven. No PR is required.
-- **Rescued in step 3**: deletable only after its PR URL exists.
-
-For each deletable item:
-
-```bash
-git branch -r --contains <head-sha>   # must list a remote ref - this is the proof
-git worktree remove <path>            # refuses if dirty - never --force over uncommitted work
-git branch -D <branch>                # only after the remote-contains proof above
-git worktree prune
-```
-
-`git branch -d` refuses branches not merged into the current HEAD even when every commit is on the remote, so `-D` is allowed **only** immediately after `git branch -r --contains` has proven the tip is on a remote. Never delete the default branch, `dev`, or any branch still checked out in a kept worktree.
-
-### 5. Local default branch and `dev`
-
-- If the local default branch is behind its remote and the fast-forward is clean, update it: `git merge --ff-only` in the worktree holding it (only when that worktree is clean), or `git update-ref` when it is not checked out. If it has local commits not on the remote, leave it alone and report it.
-- If a local `dev` remains and every commit on it is on `origin/dev`, delete the local branch (remote `dev` survives as the PR target).
-
-Then run Verification.
+Protect the default branch and configured PR base. Update a local default branch only when explicitly requested, clean, and fast-forwardable.
 
 ## Common Rationalizations
 
@@ -107,7 +80,6 @@ Then run Verification.
 | "status printed nothing, so it's clean" | Check the exit code. A broken link or ownership error also prints nothing to stdout. A failed status is never clean. |
 | "The worktree link is broken, so it's junk - force-remove it" | A broken link usually means the repo moved. Repair it and classify it like any other worktree. |
 | "gh is down - the push is enough, delete the rescued work anyway" | Rescued work needs a PR before deletion, or it is untracked for review and easily lost. Report the blocker and keep it. |
-| "dev doesn't exist locally, so skip it" | The PR base must exist on the remote, not locally. Create and push `origin/dev` from the default branch. |
 | "The user wants this fast - commit with a throwaway message" | The recovery commit is the record of what was rescued. Describe what `git status` showed. |
 | "Remove the worktree first, commit afterwards" | Once the worktree is gone, uncommitted work is gone. Commit first, remove second. |
 | "Too many worktrees to classify - start deleting" | The dry-run report is what makes deletion safe. Twenty minutes of inventory beats irrecoverable loss. |
@@ -116,7 +88,7 @@ Then run Verification.
 ## Red Flags
 
 - `git worktree remove --force` anywhere in the run
-- `git branch -D` without a `git branch -r --contains` proof immediately before it
+- `git branch -D` during cleanup
 - Deleting rescued work before its PR URL exists
 - Treating a failed `git status` as clean
 - Any change made before the dry-run report was produced
@@ -129,10 +101,10 @@ Then run Verification.
 
 ## Verification
 
-After the run, confirm and paste evidence for each repo:
+After the run, report evidence for each repo. Apply the recovery and removal checks only to actions the user requested:
 
 - [ ] `git worktree list` shows only the base repo, plus any worktrees deliberately kept with a stated reason
-- [ ] `git branch --list` shows only the default branch (plus `dev` if kept, plus branches of kept worktrees)
+- [ ] `git branch --list` matches the authorized cleanup scope
 - [ ] `git status` in the base repo is clean, or its changes are reported as left alone
 - [ ] Every rescued branch has a PR URL printed by `gh` - or, if PR creation was blocked, it was kept and the report names the exact blocker plus the compare URL
 - [ ] Every deleted branch's HEAD is reachable from a remote ref (`git branch -r --contains <sha>` output)

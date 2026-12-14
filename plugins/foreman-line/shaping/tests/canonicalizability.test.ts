@@ -28,7 +28,7 @@ test('AC7: emitted payload round-trips byte-stable through parse/serialize', () 
 test('AC7: no source module imports receipts/, parcel-compiler, or any hashing/canonicalization code', () => {
   const forbidden = [
     /from '[^']*receipts\//,
-    /from '[^']*skills\/parcel-compiler/,
+    /from '[^']*(?:skills|contributors)\/parcel-compiler/,
     /from 'node:crypto'/,
     /createHash/,
     /rfc8785/i,
