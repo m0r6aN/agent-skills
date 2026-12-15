@@ -14,7 +14,14 @@ import { parseFrontmatter, validateSpecFrontmatter } from '../src/validate.js'
 
 const repoRoot = join(dirname(fileURLToPath(import.meta.url)), '..', '..', '..', '..')
 const doneDir = join(repoRoot, 'plugins', 'foreman-line', 'docs', 'specs', 'done')
-const parcelCompilerDoneDir = join(repoRoot, 'contributors', 'parcel-compiler', 'docs', 'specs', 'done')
+const parcelCompilerDoneDir = join(
+  repoRoot,
+  'contributors',
+  'parcel-compiler',
+  'docs',
+  'specs',
+  'done',
+)
 
 function documentRef(filePath: string): string {
   return relative(repoRoot, filePath).split('\\').join('/')

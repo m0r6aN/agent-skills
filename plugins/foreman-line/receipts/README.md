@@ -38,7 +38,7 @@ read-only from the frozen `contracts` package via `../../contracts/src/index.js`
 `hash = sha256Hex(canonicalize(doc))`, where `doc` is the full document with
 the `hash` key removed (all eleven other keys included) and
 `canonicalize`/`sha256Hex` are exactly the RFC 8785 (JCS) + SHA-256 algorithms
-in `contributors/parcel-compiler/tool/src/receipts/canonical.ts` and
+in `skills/parcel-compiler/tool/src/receipts/canonical.ts` and
 `.../util/hash.ts` — cited by reference, never imported, vendored, or
 re-implemented. Worked vector (`tests/fixtures/hash-vector-genesis.json`):
 `hash = 06d29ab66ebffd099f4e9031f7c38ffb778a996f6e18726ab8eea30a35f3ee23`,
