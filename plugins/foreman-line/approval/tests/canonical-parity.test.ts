@@ -49,7 +49,8 @@ test('AC2: no import of pcc internals (skills/parcel-compiler) anywhere in the p
   // Scoped to actual import/require specifiers, not prose - the vendored
   // canonical.ts's own doc comment cites the pcc authority by reference
   // (never imports it), which would otherwise self-trigger a false positive.
-  const importPattern = /(?:from|import|require)\s*\(?\s*['"][^'"]*skills\/parcel-compiler/
+  const importPattern =
+    /(?:from|import|require)\s*\(?\s*['"][^'"]*(?:skills|contributors)\/parcel-compiler/
   for (const file of collectTsFiles(packageDir)) {
     const text = readFileSync(file, 'utf8')
     assert.equal(importPattern.test(text), false, `${file} imports skills/parcel-compiler`)

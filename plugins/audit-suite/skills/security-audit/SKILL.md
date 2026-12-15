@@ -1,18 +1,9 @@
 ---
 name: security-audit
 description: >-
-  Perform a technical security audit of code, configs, containers, IaC, CI/CD
-  pipelines, live services, or agentic AI systems, producing severity-ranked
-  findings with locators, remediation, and framework mappings. Use whenever
-  someone asks to review, audit, check, harden, or assess the security of
-  anything technical — a repo, a Dockerfile, a Pulumi/Terraform stack, a GitHub
-  Actions workflow, a running API, a multi-agent system, or an architecture.
-  Also use when they mention OWASP, CVEs, vulnerabilities, prompt injection,
-  tool/permission abuse, supply-chain risk, or ask "is this secure?" This skill
-  FINDS technical problems. It does NOT map controls to compliance frameworks
-  (SOC 2, FedRAMP, CMMC, NIST 800-53/171, ISO 27001) — that's the compliance-audit
-  skill. If both are needed, run this first, then compliance-audit; or let
-  audit-conductor sequence them.
+  Find vulnerabilities and produce Audit Suite technical findings with pinned module versions, provenance,
+  ownership and risk fields. Use for audit-conductor dispatch or an explicit
+  Audit Suite or module-aware technical audit. General defensive checks can use the optional root reviewer.
 ---
 
 # Security Audit

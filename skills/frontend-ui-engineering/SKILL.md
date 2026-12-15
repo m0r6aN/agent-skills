@@ -162,7 +162,12 @@ Don't skip heading levels. Don't use heading styles for non-heading content.
 - Ensure sufficient contrast (4.5:1 for normal text, 3:1 for large text)
 - Don't rely solely on color to convey information (use icons, text, or patterns too)
 
-## Accessibility (WCAG 2.1 AA)
+## Accessibility (WCAG 2.2 AA)
+
+Default to [WCAG 2.2 AA](https://www.w3.org/TR/WCAG22/) for new work. Honor an explicit WCAG 2.1 commitment and record the target used for verification.
+
+- Check keyboard focus visibility and confirm sticky headers and overlays do not entirely obscure the focused control.
+- Check pointer targets against the 24-by-24 CSS pixel minimum or its spacing and other applicable exceptions.
 
 Every component must meet these standards:
 

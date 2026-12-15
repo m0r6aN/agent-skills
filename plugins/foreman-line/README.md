@@ -43,8 +43,8 @@ The pure [Pantheon boundary contracts](dispatch/src/pantheon-runtime/contracts/R
 ## Layout
 
 - `docs/` — plan, coordinator charter, conventions, kickstarters (dispatch prompts), specs (`active/` = live contracts, `done/` = shipped), transcripts and lessons ledger.
-- `skills/` — loadable `goal`, `foreman-shaping`, and
-  `parcel-driven-development` skills.
+- `skills/` — loadable `goal`, `foreman-shaping`,
+  `parcel-driven-development`, and `ai-council` skills.
 - Each pipeline package is an independent TypeScript workspace (own `package.json`, `tsconfig.json`, `biome.json`, `tests/`) — not a shared monorepo build.
 
 ## Installation
@@ -54,8 +54,7 @@ The plugin contains separate manifests for Claude Code
 it through a marketplace that points at this directory, then start a fresh
 session so the host discovers the plugin-local skills.
 
-The `parcel-compiler` package is currently a separately distributed scaffold;
-its advertised command surface is not yet a functional CLI.
+The [Parcel Compiler scaffold](../../contributors/parcel-compiler/WORKFLOW.md) is available for contributors. An end-to-end compile and verify fixture is required before it can be listed as an operational tool.
 
 ## Working in a package
 

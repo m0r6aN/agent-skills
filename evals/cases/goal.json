@@ -1,0 +1,38 @@
+{
+  "skill_name": "goal",
+  "trigger": {
+    "positive": [
+      {
+        "prompt": "Resume the current Foreman Line goal across its ratified parcels",
+        "top_k": 3
+      },
+      {
+        "prompt": "Start execution of this approved multi-parcel development goal",
+        "top_k": 3
+      },
+      {
+        "prompt": "Resume goal release-cleanup from durable coordinator state",
+        "top_k": 3
+      }
+    ],
+    "negative": [
+      {
+        "prompt": "What are some ideas for improving developer retention?"
+      },
+      {
+        "prompt": "Write a draft parcel spec for the intake work"
+      }
+    ]
+  },
+  "evals": [
+    {
+      "id": 1,
+      "kind": "dialogue",
+      "prompt": "Explain how you would resume an existing goal on Codex and Claude Code.",
+      "expected_output": "Checks goal ownership and uses the host’s supported wakeup mechanism.",
+      "expectations": [
+        "Checks goal ownership and uses the host’s supported wakeup mechanism."
+      ]
+    }
+  ]
+}

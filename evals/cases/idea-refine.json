@@ -23,6 +23,11 @@
       {
         "prompt": "Audit the upload endpoint for vulnerabilities",
         "owner": "security-and-hardening"
+      },
+      {
+        "prompt": "Resume execution of the ratified Foreman Line goal across parcels",
+        "owner": "goal",
+        "when_installed": "foreman-line"
       }
     ]
   },

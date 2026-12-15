@@ -1,6 +1,6 @@
 ---
 name: accomplish
-description: Turns a vague objective into a verifiable goal, then orchestrates the cheapest way to reach it under guardrails — a direct action, a guarded work loop, periodic checks via /loop, or a delegation chain across the lifecycle skills. Interviews one question at a time to pin the outcome, verification, boundaries, and stop conditions, then gets sign-off. Use when the user hands you an outcome with no clear finish line or known path — "accomplish X", "get X working/stable", "improve/speed up/clean up Y", "drive this to done", "just make it happen", "get us ready for…" — or monitoring asks ("keep an eye on the deploy", "babysit this job"). Best for multi-step, uncertain, or long-running work. Do NOT trigger for single-step or single-skill asks with an obvious finish line — a specific edit, explaining or teaching existing code (including "accomplish a deeper understanding of…"), fixing one named error, a one-shot deploy or cron setup, or asks better served by a dedicated spec, plan, review, or interview skill.
+description: Turn an uncertain outcome into a verifiable goal and run a bounded execution or monitoring loop. Use when asked to drive an unclear objective to completion, get a flaky or slow system stable, make a deploy reliable, babysit a job, or monitor a deploy. Agree on outcomes, verification, boundaries and stop conditions before multi-step execution.
 ---
 
 # Accomplish
@@ -41,6 +41,8 @@ Ask, in the user's terms: **"What would you like to accomplish?"** (skip this if
 Record the raw intent verbatim. Do not start any automation, edits, or research yet. This is the input to the upgrade, not the work itself.
 
 ### Step 2 — Upgrade the goal (inline interview)
+
+Reuse the question patterns from `interview-me` for unresolved intent. Route explicit requests for a specialist deliverable directly to the owning skill.
 
 This is the heart of the skill. A raw objective becomes a *goal* when it has six fields filled in. Interview the user to extract them — **one question at a time, each with your best guess attached**, so they can react to a concrete proposal instead of generating an answer from scratch:
 

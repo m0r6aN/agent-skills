@@ -134,7 +134,7 @@ export const GRANDFATHER_VERIFICATION_CLASS_MISSING_INVENTORY = [
   'plugins/foreman-line/docs/specs/done/W4-P4-github-gate-stage-f-closure.md',
   'plugins/foreman-line/docs/specs/done/WGT-P0A-foreman-record-reconciliation.md',
   'plugins/foreman-line/docs/specs/done/WGT-P0BOOT-tracked-foreman-bootstrap.md',
-  'skills/parcel-compiler/docs/specs/done/PCC-P0-pcc-cli-scaffold.md',
+  'contributors/parcel-compiler/docs/specs/done/PCC-P0-pcc-cli-scaffold.md',
 ] as const
 
 export function isGrandfatheredVerificationClassMissing(documentRef: string): boolean {

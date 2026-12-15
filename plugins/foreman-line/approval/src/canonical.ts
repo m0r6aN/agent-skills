@@ -4,7 +4,7 @@
  * no whitespace. Values: standard JSON encoding (`JSON.stringify` handles
  * numbers/strings/booleans/null).
  *
- * Structurally identical to `skills/parcel-compiler/tool/src/receipts/canonical.ts`,
+ * Structurally identical to `contributors/parcel-compiler/tool/src/receipts/canonical.ts`,
  * written independently (not imported) per the canonicalization-authority
  * boundary this parcel's spec Constraints establish — that package is cited
  * by reference only, never imported cross-plugin. Drift from the authority is

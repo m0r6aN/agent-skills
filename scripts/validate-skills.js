@@ -49,7 +49,7 @@ function main() {
   };
 
   const isContainer = d => !fs.existsSync(path.join(SKILLS_DIR, d, 'SKILL.md'))
-    && (d.startsWith('.') || hasNestedSkill(path.join(SKILLS_DIR, d)));
+    && (d === 'synced' || d.startsWith('.') || hasNestedSkill(path.join(SKILLS_DIR, d)));
 
   const skillDirs = allDirs.filter(d => !isContainer(d));
   const skipped   = allDirs.filter(isContainer);

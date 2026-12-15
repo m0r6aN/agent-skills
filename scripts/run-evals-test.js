@@ -56,6 +56,17 @@ function makeSandbox() {
   fs.mkdirSync(path.join(root, 'evals', 'cases'), { recursive: true });
   fs.mkdirSync(path.join(root, 'evals', 'fixtures', 'project'), { recursive: true });
   fs.copyFileSync(RUNNER, path.join(root, 'scripts', 'run-evals.js'));
+  fs.mkdirSync(path.join(root, 'scripts', 'lib'), { recursive: true });
+  fs.copyFileSync(path.join(__dirname, 'lib', 'catalog.js'), path.join(root, 'scripts', 'lib', 'catalog.js'));
+  const plugin = { name: 'agent-skills', version: '1.0.0', skills: './skills' };
+  writeJson(path.join(root, '.claude-plugin', 'plugin.json'), plugin);
+  writeJson(path.join(root, '.codex-plugin', 'plugin.json'), plugin);
+  writeJson(path.join(root, '.claude-plugin', 'marketplace.json'), {
+    name: 'test', plugins: [{ name: plugin.name, source: './' }],
+  });
+  writeJson(path.join(root, '.agents', 'plugins', 'marketplace.json'), {
+    name: 'test', plugins: [{ name: plugin.name, source: { path: './' } }],
+  });
   fs.writeFileSync(path.join(root, 'evals', 'fixtures', 'project', 'context.txt'), 'fixture\n');
   return root;
 }
@@ -64,6 +75,7 @@ function run(root, args = []) {
   return spawnSync(process.execPath, [path.join(root, 'scripts', 'run-evals.js'), ...args], {
     cwd: root,
     encoding: 'utf8',
+    env: { ...process.env, NODE_PATH: path.join(__dirname, 'node_modules') },
   });
 }
 

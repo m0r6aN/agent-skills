@@ -7,6 +7,8 @@ description: Prepares production launches. Use when preparing to deploy to produ
 
 ## Overview
 
+Start after the launch decision and carry forward the gate evidence from `go-live-readiness` when available.
+
 Ship with confidence. The goal is not just to deploy — it's to deploy safely, with monitoring in place, a rollback plan ready, and a clear understanding of what success looks like. Every launch should be reversible, observable, and incremental.
 
 ## When to Use

@@ -7,6 +7,8 @@ description: Creates specs before coding. Use when starting a new project, featu
 
 ## Overview
 
+Use this workflow for proposed behavior. Use `get-app-specs` to capture the existing behavior of an application.
+
 Write a structured specification before writing any code. The spec is the shared source of truth between you and the human engineer — it defines what we're building, why, and how we'll know it's done. Code without a spec is guessing.
 
 ## When to Use

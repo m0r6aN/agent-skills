@@ -1,6 +1,6 @@
 ---
 name: security-review
-description: Perform a defensive technical security review of code, configs, containers, IaC, live services, or agentic AI systems. Use when the user asks to review, audit, check, harden, assess, or threat-model the security of a repo, file, Dockerfile, Kubernetes manifest, Terraform/Pulumi/Bicep stack, API, deployed service, architecture, prompt/tool chain, or agentic AI system. Also use when the user mentions OWASP, ASVS, CWE, CVEs, vulnerabilities, prompt injection, model/tool safety, tenant isolation, secrets, authorization, or asks "is this secure?" Do not perform exploitation, credential attacks, destructive testing, persistence, evasion, or unauthorized probing. For formal compliance/control-framework mapping such as SOC 2, FedRAMP, CMMC, HIPAA, PCI DSS, or NIST 800-53/171, run this skill first for technical findings, then hand off to compliance-review.
+description: Perform a defensive technical security review of code, configs, containers, IaC, live services, or agentic AI systems. Use when the user asks to review, audit, check, harden, assess, or threat-model the security of a repo, file, Dockerfile, Kubernetes manifest, Terraform/Pulumi/Bicep stack, API, deployed service, architecture, prompt/tool chain, or agentic AI system. Also use when the user mentions OWASP, ASVS, CWE, CVEs, vulnerabilities, prompt injection, model/tool safety, tenant isolation, secrets, authorization, or asks "is this secure?" Do not perform exploitation, credential attacks, destructive testing, persistence, evasion, or unauthorized probing. For formal compliance/control-framework mapping such as SOC 2, FedRAMP, CMMC, HIPAA, PCI DSS, or NIST 800-53/171, run this skill first for technical findings, then hand off to the optional Audit Suite skill compliance-audit.
 ---
 
 # Security Review
@@ -26,7 +26,7 @@ Security review is worth little if it can't tell an attacker where to strike, or
 - Assessing a deployed API, service, or architecture for security weaknesses
 - Threat-modeling an agentic AI system — agents, tools, prompts, memory, or a POML/tool chain
 - The user mentions OWASP, ASVS, CWE, CVEs, vulnerabilities, prompt injection, model/tool safety, tenant isolation, secrets, authorization, or asks "is this secure?"
-- As the technical-findings pass before a formal compliance mapping (SOC 2, FedRAMP, CMMC, HIPAA, PCI DSS, NIST 800-53/171) via `compliance-review`
+- As the technical-findings pass before a formal compliance mapping (SOC 2, FedRAMP, CMMC, HIPAA, PCI DSS, NIST 800-53/171) via `compliance-audit`
 
 Do NOT use this skill to exploit, attack, brute-force, or perform destructive testing against a live system — even one the user owns — without explicit authorization for active testing.
 
@@ -77,7 +77,7 @@ Framework lens?
 - Formal compliance mapping after technical review
 ````
 
-If the user asks for compliance mapping, complete the security review first and recommend compliance-review afterward.
+If the user asks for control mapping, complete the technical evidence pass and follow Step 7.
 
 ## Step 2: Inventory the target
 
@@ -432,11 +432,7 @@ JSON sidecar shape:
 
 ## Step 7: Compliance handoff
 
-If the user requested compliance mapping, end with:
-
-```text
-Technical findings are ready. Run compliance-review next to map these findings to <framework>.
-```
+If the user requested formal control mapping, include the JSON findings sidecar at any depth. Invoke the optional Audit Suite skill `compliance-audit` with the named frameworks and sidecar. Its adapter preserves the source findings and labels unavailable audit provenance. If Audit Suite is unavailable, deliver the sidecar and state that mapping is pending the `compliance-audit` dependency.
 
 Do not perform formal compliance mapping inside this skill except for lightweight references to OWASP, ASVS, CWE, or similar technical frameworks.
 
@@ -470,7 +466,7 @@ Safe alternatives:
 | "I didn't have time to check the deployment config, I'll just leave it out." | Unknowns and skipped areas must be listed in Coverage gaps. Silently omitting a scope area is indistinguishable from claiming it was reviewed and clean. |
 | "The user asked me to review this API — I can also just try the injection to confirm it." | Prefer passive inspection unless active testing is explicitly authorized. Confirming a suspected vuln by exploiting it crosses from review into unauthorized testing. |
 | "This finding seems minor, I won't bother giving a locator." | Every finding must have a specific locator. A finding without a locator can't be verified, prioritized, or fixed. |
-| "The user wants SOC 2 mapping, I'll just do that directly." | Technical findings come first. Compliance-framework mapping is a separate handoff to `compliance-review`, not something to shortcut into this skill. |
+| "The user wants SOC 2 mapping, I'll just do that directly." | Technical findings come first. Compliance-framework mapping is a separate handoff to `compliance-audit`, not something to shortcut into this skill. |
 | "I'm fairly sure this is exploitable, I'll write it up as confirmed." | Confidence (High/Medium/Low) is a required field precisely because "fairly sure" and "confirmed" are different claims — don't launder one into the other. |
 
 ## Red Flags
@@ -481,7 +477,7 @@ Safe alternatives:
 - Any exploitation, credential attack, fuzzing, or destructive test performed without explicit authorization
 - A live service reviewed without confirming the user owns or is authorized to test it
 - A report that asserts a CVE or vulnerability class without evidence supporting the specific claim
-- Formal compliance-framework mapping performed inside this skill instead of handed off to `compliance-review`
+- Formal compliance-framework mapping performed inside this skill instead of handed off to `compliance-audit`
 
 ## Verification
 
@@ -492,7 +488,7 @@ Before delivering a security review:
 - [ ] Coverage and coverage gaps are both stated explicitly
 - [ ] No exploitation, credential attack, destructive testing, or unauthorized probing occurred
 - [ ] Live-service review confirms authorization before any active check
-- [ ] Compliance-framework mapping (if requested) is deferred to `compliance-review`, not performed here
+- [ ] Compliance-framework mapping (if requested) is deferred to `compliance-audit`, not performed here
 
 ## Quality bar
 

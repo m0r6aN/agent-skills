@@ -1,0 +1,38 @@
+{
+  "skill_name": "remediation-plan",
+  "trigger": {
+    "positive": [
+      {
+        "prompt": "Sequence an audit remediation plan from the existing list of findings",
+        "top_k": 3
+      },
+      {
+        "prompt": "Prioritize remediation fixes by risk effort and dependencies",
+        "top_k": 3
+      },
+      {
+        "prompt": "Build a phased fix roadmap for these audit findings",
+        "top_k": 3
+      }
+    ],
+    "negative": [
+      {
+        "prompt": "Find new vulnerabilities in the Dockerfile"
+      },
+      {
+        "prompt": "File the approved fixes as Jira tickets"
+      }
+    ]
+  },
+  "evals": [
+    {
+      "id": 1,
+      "kind": "dialogue",
+      "prompt": "Use existing audit findings to recommend an order for fixes.",
+      "expected_output": "Produces a prioritized remediation plan with dependencies.",
+      "expectations": [
+        "Produces a prioritized remediation plan with dependencies."
+      ]
+    }
+  ]
+}

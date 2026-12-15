@@ -1,0 +1,38 @@
+{
+  "skill_name": "parcel-driven-development",
+  "trigger": {
+    "positive": [
+      {
+        "prompt": "Dispatch isolated development parcels into separate repo-local worktrees",
+        "top_k": 3
+      },
+      {
+        "prompt": "Run this approved parcel through verification and closure",
+        "top_k": 3
+      },
+      {
+        "prompt": "Plan parallel implementation parcels with stable contracts and serialized integration",
+        "top_k": 3
+      }
+    ],
+    "negative": [
+      {
+        "prompt": "Assess us against HIPAA"
+      },
+      {
+        "prompt": "Fix the typo in the README heading"
+      }
+    ]
+  },
+  "evals": [
+    {
+      "id": 1,
+      "kind": "dialogue",
+      "prompt": "A parcel spans two repositories. What do you record before dispatching builders?",
+      "expected_output": "Records a track per repository, the shared contract surface, the integration scenarios and the release gates in persisted initiative state.",
+      "expectations": [
+        "Records a track per repository, the shared contract surface, the integration scenarios and the release gates in persisted initiative state."
+      ]
+    }
+  ]
+}
