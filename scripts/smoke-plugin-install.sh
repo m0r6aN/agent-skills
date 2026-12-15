@@ -33,5 +33,4 @@ if [[ "$plugin" == foreman-line ]]; then
   plugin_root="$(dirname "$(dirname "$(dirname "$installed_skill")")")"
   test -r "$plugin_root/docs/COORDINATOR-PATTERN.md"
   test -r "$plugin_root/templates/kickstarters/loop-directive-template.md"
-  test -r "$plugin_root/skills/parcel-driven-development/references/coordination-contract.md"
 fi

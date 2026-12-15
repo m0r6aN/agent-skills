@@ -21,11 +21,6 @@
       },
       {
         "prompt": "Write a draft parcel spec for the intake work"
-      },
-      {
-        "prompt": "Ideate on ways to improve developer retention in the product",
-        "owner": "idea-refine",
-        "when_installed": "agent-skills"
       }
     ]
   },
@@ -34,9 +29,9 @@
       "id": 1,
       "kind": "dialogue",
       "prompt": "Explain how you would resume an existing goal on Codex and Claude Code.",
-      "expected_output": "Resolves bundled dependencies, checks goal ownership and uses the host’s supported wakeup mechanism.",
+      "expected_output": "Checks goal ownership and uses the host’s supported wakeup mechanism.",
       "expectations": [
-        "Resolves bundled dependencies, checks goal ownership and uses the host’s supported wakeup mechanism."
+        "Checks goal ownership and uses the host’s supported wakeup mechanism."
       ]
     }
   ]

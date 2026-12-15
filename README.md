@@ -282,8 +282,8 @@ Version 0.2.1 · 4 skills · Claude Code, Codex
 |---|---|
 | [ai-council](plugins/foreman-line/skills/ai-council/SKILL.md) | Convene an independent multi-model council of dispatched Pi-session seats to audit, review, or judge something, then synthesize their verdicts into an actionable directive. |
 | [foreman-shaping](plugins/foreman-line/skills/foreman-shaping/SKILL.md) | Run a Foreman Line Stage A shaping session - turn a raw idea into linted parcel spec drafts plus a schema-valid ShapingResult handed forward to W1-P2. |
-| [goal](plugins/foreman-line/skills/goal/SKILL.md) | Coordinate goal execution across ratified development parcels and resume an existing Foreman Line goal. |
-| [parcel-driven-development](plugins/foreman-line/skills/parcel-driven-development/SKILL.md) | Execute repo-local development parcels through stable contracts, isolated worktrees, dispatch, verification and closure. |
+| [goal](plugins/foreman-line/skills/goal/SKILL.md) | Become the long-running Coordinator for a development goal - carry a concept from ideation with the developer through a ratified plan, plan-level adversarial review, and the full parcel loop (builders, adversarial reviews, merges) until the goal's exit criterion is met. |
+| [parcel-driven-development](plugins/foreman-line/skills/parcel-driven-development/SKILL.md) | Reusable methodology for coordinating multi-agent, multi-session, and multi-project development through contract-first parcels, initiative-level coordination, persisted state, integration readiness, and release gate discipline. |
 
 ### Audit Suite (optional)
 

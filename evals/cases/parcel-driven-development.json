@@ -17,10 +17,10 @@
     ],
     "negative": [
       {
-        "prompt": "Own the cross-repository initiative state and release gates"
+        "prompt": "Assess us against HIPAA"
       },
       {
-        "prompt": "Assess us against HIPAA"
+        "prompt": "Fix the typo in the README heading"
       }
     ]
   },
@@ -28,10 +28,10 @@
     {
       "id": 1,
       "kind": "dialogue",
-      "prompt": "A parcel spans two repositories with an existing initiative owner. What records do you update?",
-      "expected_output": "Returns track and scenario evidence to the coordinator for the single authoritative gate record.",
+      "prompt": "A parcel spans two repositories. What do you record before dispatching builders?",
+      "expected_output": "Records a track per repository, the shared contract surface, the integration scenarios and the release gates in persisted initiative state.",
       "expectations": [
-        "Returns track and scenario evidence to the coordinator for the single authoritative gate record."
+        "Records a track per repository, the shared contract surface, the integration scenarios and the release gates in persisted initiative state."
       ]
     }
   ]
