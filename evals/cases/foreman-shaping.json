@@ -1,0 +1,38 @@
+{
+  "skill_name": "foreman-shaping",
+  "trigger": {
+    "positive": [
+      {
+        "prompt": "Run Foreman Line Stage A shaping and return linted parcel drafts",
+        "top_k": 3
+      },
+      {
+        "prompt": "Create a schema-valid ShapingResult for these draft parcels",
+        "top_k": 3
+      },
+      {
+        "prompt": "Turn my idea into Foreman Line parcel spec drafts and stop before registration",
+        "top_k": 3
+      }
+    ],
+    "negative": [
+      {
+        "prompt": "Resume a ratified multi-parcel goal"
+      },
+      {
+        "prompt": "File work items in Jira"
+      }
+    ]
+  },
+  "evals": [
+    {
+      "id": 1,
+      "kind": "dialogue",
+      "prompt": "Describe the standalone Stage A output.",
+      "expected_output": "Returns draft parcel specs and a ShapingResult before registration or dispatch.",
+      "expectations": [
+        "Returns draft parcel specs and a ShapingResult before registration or dispatch."
+      ]
+    }
+  ]
+}

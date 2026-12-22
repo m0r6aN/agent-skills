@@ -23,7 +23,7 @@
  *     full stream-json trace; dialogue evals need no fixture and grade the
  *     conversational turns. --dry-run prints the plan without executing.
  *
- * Zero dependencies. Exit code 1 on any error-level failure.
+ * Exit code 1 on any error-level failure.
  */
 
 'use strict';
@@ -34,7 +34,7 @@ const path = require('path');
 const { execFileSync } = require('child_process');
 
 const ROOT = path.join(__dirname, '..');
-const SKILLS_DIR = path.join(ROOT, 'skills');
+const { loadCatalog } = require('./lib/catalog');
 const CASES_DIR = path.join(ROOT, 'evals', 'cases');
 const FIXTURES_DIR = path.join(ROOT, 'evals', 'fixtures');
 const RESULTS_DIR = path.join(ROOT, 'evals', 'results');
@@ -150,21 +150,6 @@ function rankSkills(prompt, corpus) {
 
 // ---------- loading ----------
 
-function loadSkills() {
-  const skills = [];
-  for (const dir of fs.readdirSync(SKILLS_DIR)) {
-    const file = path.join(SKILLS_DIR, dir, 'SKILL.md');
-    if (!fs.existsSync(file)) continue;
-    const src = fs.readFileSync(file, 'utf8');
-    const m = src.match(/^---[ \t]*\r?\n([\s\S]*?)\r?\n---[ \t]*(?:\r?\n|$)/);
-    if (!m) continue;
-    const name = (m[1].match(/^name:\s*(.+)$/m) || [])[1];
-    const description = (m[1].match(/^description:\s*(.+)$/m) || [])[1];
-    if (name && description) skills.push({ name: name.trim(), description: description.trim(), dir });
-  }
-  return skills;
-}
-
 function loadCases() {
   if (!fs.existsSync(CASES_DIR)) return [];
   return fs
@@ -195,9 +180,16 @@ function resolveFixturePath(root, rel) {
 
 // ---------- tier 2 ----------
 
-function runDeterministic(minRank1) {
-  const skills = loadSkills();
-  const cases = loadCases();
+function runDeterministic(minRank1, selectedPlugins) {
+  const catalog = loadCatalog();
+  for (const name of selectedPlugins) {
+    if (!catalog.some(plugin => plugin.name === name)) throw new Error(`Unknown plugin: ${name}`);
+  }
+  const selected = catalog.filter(plugin => selectedPlugins.includes(plugin.name));
+  const skills = selected.flatMap(plugin => plugin.skills);
+  const excludedCases = new Set(catalog.filter(plugin => !selectedPlugins.includes(plugin.name))
+    .flatMap(plugin => plugin.skills.map(skill => `${skill.name}.json`)));
+  const cases = loadCases().filter(testCase => !excludedCases.has(testCase.file));
   const corpus = buildCorpus(skills);
   const skillNames = new Set(skills.map((s) => s.name));
 
@@ -317,6 +309,12 @@ function runDeterministic(minRank1) {
     // declared owner skill must outrank this one for the prompt, which
     // prevents vacuous passes where the prompt matches nothing at all.
     for (const t of d.trigger?.negative || []) {
+      if (t.when_installed && !catalog.some(plugin => plugin.name === t.when_installed)) {
+        console.log(`  ✗  ${c.file}: negative declares unknown plugin "${t.when_installed}"`);
+        errors++;
+        continue;
+      }
+      if (t.when_installed && !selectedPlugins.includes(t.when_installed)) continue;
       const ranking = rankSkills(t.prompt, corpus);
       let ok = true;
       if (ranking[0].name === expected && ranking[0].score > 0) {
@@ -471,7 +469,8 @@ function runBehavioral(skillName, dryRun) {
     console.error(`No eval case file for "${skillName}"`);
     process.exit(1);
   }
-  const skillFile = path.join(SKILLS_DIR, skillName, 'SKILL.md');
+  const skill = loadCatalog().flatMap(plugin => plugin.skills).find(entry => entry.name === skillName);
+  const skillFile = skill && path.join(ROOT, skill.file);
   const d = JSON.parse(fs.readFileSync(caseFile, 'utf8'));
   if (!d.evals?.length) {
     console.error(`"${skillName}" has no behavioral evals`);
@@ -580,7 +579,10 @@ function main(args = process.argv.slice(2)) {
     }
     runBehavioral(args[bIdx + 1], args.includes('--dry-run'));
   } else {
-    runDeterministic(minRank1);
+    const pluginIndex = args.indexOf('--plugins');
+    const selection = pluginIndex === -1 ? 'agent-skills' : args[pluginIndex + 1];
+    if (!selection) throw new Error('--plugins requires a comma-separated list');
+    runDeterministic(minRank1, selection.split(','));
   }
 }
 

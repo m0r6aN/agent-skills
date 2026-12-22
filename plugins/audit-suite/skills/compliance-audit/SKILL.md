@@ -10,8 +10,8 @@ description: >-
   "map us to HIPAA", "what's our FedRAMP gap", "prep for our ISO 27001 audit", or
   any control-framework or regulatory-mapping request. This skill MAPS CONTROLS and
   assesses readiness; it does NOT perform technical vulnerability discovery — that's
-  the security-audit skill. Run security-audit first so this skill has real findings
-  to map as evidence; or let audit-conductor sequence them.
+  the security-audit skill. Accept technical evidence from security-audit or standalone security-review;
+  audit-conductor can sequence a full suite run.
 ---
 
 # Compliance Audit
@@ -71,12 +71,17 @@ Pull in:
   for or against specific controls (a missing-MFA finding maps directly to access-
   control families across 800-53, SOC 2 CC6, ISO 27001 A.5). The sidecar is a
   provenance envelope — read the `findings` array.
+- **Standalone security-review JSON sidecar** when supplied. Run
+  `node scripts/import-security-review.mjs <sidecar.json>` from this skill directory.
+  In control evidence, cite the source finding ID and locator. Carry forward the
+  source coverage gaps and the adapter’s unavailable-provenance label. Treat the
+  source technical tags as leads and justify formal control mappings separately.
 - **review-tenant-isolation output** if that lens ran (multi-tenant systems) —
   isolation findings are direct evidence for SOC 2 CC6, ISO 27001 A.5/A.8, and
   GDPR Art. 32.
 - Existing documentation, prior audits, architecture, policies.
 
-If no findings exist yet, say so and recommend running security-audit first — a
+If no findings exist yet, say so and recommend collecting evidence with security-audit or standalone security-review — a
 control matrix built on assertion alone is weak evidence.
 
 ### 3. Map controls

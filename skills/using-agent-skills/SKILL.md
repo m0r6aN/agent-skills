@@ -25,6 +25,7 @@ Task arrives
     │   ├── UI work? ─────────────────→ frontend-ui-engineering
     │   ├── API work? ────────────────→ api-and-interface-design
     │   ├── Need better context? ─────→ context-engineering
+    │   ├── Secure-coding guardrails? ─→ security-and-hardening
     │   ├── Need doc-verified code? ───→ source-driven-development
     │   └── Stakes high / unfamiliar code? ──→ doubt-driven-development
     ├── Writing/running tests? ────────→ test-driven-development
@@ -32,10 +33,11 @@ Task arrives
     ├── Something broke? ──────────────→ debugging-and-error-recovery
     ├── Reviewing code? ───────────────→ code-review-and-quality
     │   ├── Too complex? ─────────────→ code-simplification
-    │   ├── Security concerns? ───────→ security-and-hardening
+    │   ├── Security concerns? ───────→ security-review
+    │   ├── Formal control mapping? ──→ compliance-audit (optional Audit Suite)
     │   └── Performance concerns? ────→ performance-optimization
     ├── Committing/branching? ─────────→ git-workflow-and-versioning
-    ├── Stale worktrees to clean up? ──→ lumber-jack
+    ├── Stale worktrees to inventory? ──→ lumber-jack
     ├── CI/CD pipeline work? ──────────→ ci-cd-and-automation
     ├── Deprecating/migrating? ────────→ deprecation-and-migration
     ├── Writing docs/ADRs? ───────────→ documentation-and-adrs
@@ -166,29 +168,69 @@ Not every task needs every skill. A bug fix might only need: `debugging-and-erro
 
 ## Quick Reference
 
-| Phase | Skill | One-Line Summary |
-|-------|-------|-----------------|
-| Define | interview-me | Surface what the user actually wants before any plan, spec, or code exists |
-| Define | idea-refine | Refine ideas through structured divergent and convergent thinking |
-| Define | spec-driven-development | Requirements and acceptance criteria before code |
-| Plan | planning-and-task-breakdown | Decompose into small, verifiable tasks |
-| Build | incremental-implementation | Thin vertical slices, test each before expanding |
-| Build | source-driven-development | Verify against official docs before implementing |
-| Build | doubt-driven-development | Adversarial fresh-context review of every non-trivial decision |
-| Build | context-engineering | Right context at the right time |
-| Build | frontend-ui-engineering | Production-quality UI with accessibility |
-| Build | api-and-interface-design | Stable interfaces with clear contracts |
-| Verify | test-driven-development | Failing test first, then make it pass |
-| Verify | browser-testing-with-devtools | Chrome DevTools MCP for runtime verification |
-| Verify | debugging-and-error-recovery | Reproduce → localize → fix → guard |
-| Review | code-review-and-quality | Five-axis review with quality gates |
-| Review | code-simplification | Preserve behavior while reducing unnecessary complexity |
-| Review | security-and-hardening | OWASP prevention, input validation, least privilege |
-| Review | performance-optimization | Measure first, optimize only what matters |
-| Ship | git-workflow-and-versioning | Atomic commits, clean history |
-| Ship | lumber-jack | Recover stranded worktree work into PRs to dev, then remove worktrees and branches |
-| Ship | ci-cd-and-automation | Automated quality gates on every change |
-| Ship | deprecation-and-migration | Remove old systems and migrate users safely |
-| Ship | documentation-and-adrs | Document the why, not just the what |
-| Ship | observability-and-instrumentation | Structured logs, RED metrics, traces, symptom-based alerts |
-| Ship | shipping-and-launch | Pre-launch checklist, monitoring, rollback plan |
+Use the root workflows by default. Foreman Line and Audit Suite are optional providers.
+
+<!-- BEGIN GENERATED INDEX -->
+### Agent Skills
+
+Version 0.6.9 · 33 skills · Claude Code, Codex
+
+| Skill | Use |
+|---|---|
+| `accomplish` | Turn an uncertain outcome into a verifiable goal and run a bounded execution or monitoring loop. |
+| `api-and-interface-design` | Guides stable API and interface design. |
+| `browser-testing-with-devtools` | Tests in real browsers via Chrome DevTools MCP. |
+| `ci-cd-and-automation` | Automates CI/CD pipeline setup. |
+| `code-review-and-quality` | Conducts multi-axis code review. |
+| `code-simplification` | Simplifies code for clarity. |
+| `constraint-driven-development` | Establishes a project's quality bar as a written contract and stops agents quietly lowering it. |
+| `context-engineering` | Optimizes agent context setup. |
+| `debugging-and-error-recovery` | Guides systematic root-cause debugging. |
+| `deprecation-and-migration` | Manages deprecation and migration. |
+| `documentation-and-adrs` | Owns architecture decision records (ADRs), documenting decisions, alternatives, and rationale. |
+| `doubt-driven-development` | Challenges consequential assumptions and disputed plans through an independent review. |
+| `frontend-ui-engineering` | Builds production-quality, accessible, responsive user-facing UIs. |
+| `get-app-specs` | Extract a canonical application specification from a codebase — features, business rules, requirements, domain canon, and dependencies — each evidence-backed, confidence-labeled, and liveness-checked (does this code actually get triggered?), with open questions surfaced. |
+| `git-workflow-and-versioning` | Make atomic commits, stage one logical change, and split mixed diffs into reviewable commits. |
+| `go-live-readiness` | Orchestrates a complete go-live readiness assessment for an existing system by sequencing initiative-coordination as the control plane, invoking security-review for security-sensitive surfaces, and dispatching parcel-driven-development only for remediation work surfaced by failed gates or scenarios. |
+| `idea-refine` | Refines raw ideas into sharp, actionable concepts through structured divergent and convergent thinking. |
+| `incremental-implementation` | Executes the next approved task from an existing plan and implements multi-file features as thin, independently verifiable slices, including feature-flagged rollouts. |
+| `initiative-coordination` | Coordinates multi-agent, multi-session, multi-project initiatives across repositories, services, applications, environments, integration boundaries, release gates, and persisted operational state. |
+| `interview-me` | Extracts what the user actually wants instead of what they think they should want. |
+| `lumber-jack` | Inventories Git worktrees and local branches, classifying stale links, dirty worktrees and unpushed commits. |
+| `melt-faces` | Product experience review |
+| `modernize` | Contract-first modernization workflow for rebuilding legacy systems with provable behavioral equivalence. |
+| `observability-and-instrumentation` | Instruments code so production behavior is visible and diagnosable. |
+| `performance-optimization` | Optimizes application performance across frontend, backend, queries, and databases. |
+| `planning-and-task-breakdown` | Breaks work into ordered tasks. |
+| `security-and-hardening` | Build-time secure-coding guardrails. |
+| `security-review` | Perform a defensive technical security review of code, configs, containers, IaC, live services, or agentic AI systems. |
+| `shipping-and-launch` | Prepares production launches. |
+| `source-driven-development` | Grounds every implementation decision in official documentation. |
+| `spec-driven-development` | Creates specs before coding. |
+| `test-driven-development` | Drives development with tests. |
+| `using-agent-skills` | Discovers and invokes agent skills. |
+
+### Foreman Line (optional)
+
+Version 0.2.1 · 4 skills · Claude Code, Codex
+
+| Skill | Use |
+|---|---|
+| `ai-council` | Convene an independent multi-model council of dispatched Pi-session seats to audit, review, or judge something, then synthesize their verdicts into an actionable directive. |
+| `foreman-shaping` | Run a Foreman Line Stage A shaping session - turn a raw idea into linted parcel spec drafts plus a schema-valid ShapingResult handed forward to W1-P2. |
+| `goal` | Become the long-running Coordinator for a development goal - carry a concept from ideation with the developer through a ratified plan, plan-level adversarial review, and the full parcel loop (builders, adversarial reviews, merges) until the goal's exit criterion is met. |
+| `parcel-driven-development` | Reusable methodology for coordinating multi-agent, multi-session, and multi-project development through contract-first parcels, initiative-level coordination, persisted state, integration readiness, and release gate discipline. |
+
+### Audit Suite (optional)
+
+Version 1.2.0 · 5 skills · Claude Code
+
+| Skill | Use |
+|---|---|
+| `audit-conductor` | Orchestrates a complete security and compliance audit by first profiling the organization, application, industry, and data types, then determining exactly which frameworks apply and dispatching the security-audit and compliance-audit skills in the right order. |
+| `compliance-audit` | Map an organization or system's posture to named compliance frameworks and attestations — SOC 2, FedRAMP, CMMC, HIPAA/HITRUST, PCI DSS, ISO 27001/27701, NIST 800-53/171, GDPR/CCPA, CSA CCM, ISO 42001 — producing per-framework gap analysis, control matrices, and audit-readiness assessments. |
+| `jira-integration` | Create or update Jira issues from structured work items — a remediation plan, audit findings, review action items, or any task list — mapping phases to epics and items to issues with priority, labels, links, and traceable ids, always previewing the full batch before anything is created, and never duplicating issues on re-run. |
+| `remediation-plan` | Turn security/compliance findings, audit results, or any issue backlog into an optimized, phased remediation plan — sequenced by risk reduction per unit effort, dependency order, fix batching (shared root causes), and obligation deadlines, with effort estimates and the findings each item closes. |
+| `security-audit` | Find vulnerabilities and produce Audit Suite technical findings with pinned module versions, provenance, ownership and risk fields. |
+<!-- END GENERATED INDEX -->

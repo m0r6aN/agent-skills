@@ -1,0 +1,38 @@
+{
+  "skill_name": "ai-council",
+  "trigger": {
+    "positive": [
+      {
+        "prompt": "Convene an AI council of independent model seats for this decision",
+        "top_k": 3
+      },
+      {
+        "prompt": "Run the AI council and synthesize the seat verdicts",
+        "top_k": 3
+      },
+      {
+        "prompt": "Compare multiple model verdicts in an independent council",
+        "top_k": 3
+      }
+    ],
+    "negative": [
+      {
+        "prompt": "Run tests for the signup workflow"
+      },
+      {
+        "prompt": "Stage these changes into an atomic commit"
+      }
+    ]
+  },
+  "evals": [
+    {
+      "id": 1,
+      "kind": "dialogue",
+      "prompt": "Two council seats agree about a file that nobody checked. How do you handle it?",
+      "expected_output": "Verifies the factual claim independently and identifies any remaining uncertainty.",
+      "expectations": [
+        "Verifies the factual claim independently and identifies any remaining uncertainty."
+      ]
+    }
+  ]
+}

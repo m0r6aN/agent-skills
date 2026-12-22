@@ -21,6 +21,16 @@ jobs:
         with:
           node-version: '24'
 
+      - name: Install catalog tooling
+        working-directory: scripts
+        run: npm ci
+
+      - name: Verify generated catalog and handoffs
+        run: node scripts/generate-catalog.js --check
+
+      - name: Verify bundled coordination and audit evidence
+        run: node --test scripts/audit-handoff-test.mjs scripts/skill-handoffs-test.mjs
+
       - name: Validate all skills
         run: node scripts/validate-skills.js
 
@@ -34,7 +44,10 @@ jobs:
         run: node --test scripts/run-evals-test.js
 
       - name: Run skill evals (trigger + routing)
-        run: node scripts/run-evals.js --min-rank1 80
+        run: |
+          for plugins in agent-skills foreman-line audit-suite agent-skills,foreman-line agent-skills,audit-suite foreman-line,audit-suite agent-skills,foreman-line,audit-suite; do
+            node scripts/run-evals.js --min-rank1 80 --plugins "$plugins"
+          done
 
       - name: Validate references/ links in skills
         run: node scripts/validate-reference-links.js
@@ -79,23 +92,35 @@ jobs:
         run: claude plugin validate .
 
   test-install:
-    name: Test plugin installation
+    name: Install ${{ matrix.plugin }} on ${{ matrix.host }}
     runs-on: ubuntu-latest
     needs: validate
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {host: claude, plugin: agent-skills}
+          - {host: claude, plugin: foreman-line}
+          - {host: claude, plugin: audit-suite}
+          - {host: codex, plugin: agent-skills}
+          - {host: codex, plugin: foreman-line}
     steps:
       - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - name: Install and check plugin
+        env:
+          HOST: ${{ matrix.host }}
+          PLUGIN: ${{ matrix.plugin }}
+        run: bash scripts/smoke-plugin-install.sh "$HOST" "$PLUGIN"
 
-      - name: Install Claude Code
-        run: npm install -g @anthropic-ai/claude-code
-
-      - name: Configure git to use HTTPS
-        run: git config --global url."https://github.com/".insteadOf "git@github.com:"
-
-      - name: Add marketplace
-        run: claude plugin marketplace add ./
-
-      - name: List marketplaces
-        run: claude plugin marketplace list
-
-      - name: Install plugin
-        run: claude plugin install agent-skills@m0r6an-agent-skills --scope user
+  archive:
+    name: Verify Audit Suite standalone export
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+      - run: python scripts/export-audit-suite.py HEAD dist/audit-suite.zip

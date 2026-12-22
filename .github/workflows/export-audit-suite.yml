@@ -1,0 +1,25 @@
+name: Export Audit Suite
+
+# Tags only: test-plugin-install.yml already verifies the export on PRs and main.
+on:
+  push:
+    tags: ['v*', 'audit-suite-*']
+
+permissions:
+  contents: read
+
+jobs:
+  export:
+    name: Build and upload the Audit Suite ZIP
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+      - run: python scripts/export-audit-suite.py HEAD dist/audit-suite.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: audit-suite
+          path: dist/audit-suite.zip
+          if-no-files-found: error

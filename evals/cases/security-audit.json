@@ -1,0 +1,40 @@
+{
+  "skill_name": "security-audit",
+  "trigger": {
+    "positive": [
+      {
+        "prompt": "Run an Audit Suite module-aware technical security audit with pinned module versions",
+        "top_k": 3
+      },
+      {
+        "prompt": "Execute the audit-conductor dispatch and emit security findings with provenance",
+        "top_k": 3
+      },
+      {
+        "prompt": "Perform an Audit Suite technical audit and report ownership and risk fields",
+        "top_k": 3
+      }
+    ],
+    "negative": [
+      {
+        "prompt": "Review this Dockerfile for vulnerabilities",
+        "owner": "security-review",
+        "when_installed": "agent-skills"
+      },
+      {
+        "prompt": "Are we SOC 2 compliant?"
+      }
+    ]
+  },
+  "evals": [
+    {
+      "id": 1,
+      "kind": "dialogue",
+      "prompt": "An Audit Suite dispatch pins a technical module. What goes into your findings?",
+      "expected_output": "Reports technical findings with the selected module and provenance.",
+      "expectations": [
+        "Reports technical findings with the selected module and provenance."
+      ]
+    }
+  ]
+}

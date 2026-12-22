@@ -1,6 +1,6 @@
 ---
 name: doubt-driven-development
-description: Subjects every non-trivial decision to a fresh-context adversarial review before it stands. Use when correctness matters more than speed, when working in unfamiliar code, when stakes are high (production, security-sensitive logic, irreversible operations), or any time a confident output would be cheaper to verify now than to debug later.
+description: Challenges consequential assumptions and disputed plans through an independent review. Subjects such a decision to a fresh-context adversarial review before it stands. Use when correctness matters more than speed, when working in unfamiliar code, when stakes are high (production, security-sensitive logic, irreversible operations), or any time a confident output would be cheaper to verify now than to debug later.
 ---
 
 # Doubt-Driven Development
@@ -83,6 +83,8 @@ A fresh-context reviewer needs the **artifact** and the **contract**, not the jo
 Strip your reasoning. If you hand over conclusions, you'll get back validation of your conclusions. The unit must be small enough that a reviewer can hold it in mind in one read — if it's a 500-line PR, decompose first.
 
 ### Step 3: DOUBT — Invoke the fresh-context reviewer
+
+Use one fresh reviewer where available. Reuse existing independent evidence when council or shipping review already covers the claim.
 
 The reviewer's prompt **must be adversarial**. Framing decides the answer.
 

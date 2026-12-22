@@ -38,7 +38,7 @@ Agents build pieces. The coordinator proves that the pieces compose.
 
 ## Relationship to Parcel-Driven Development
 
-Use Parcel-Driven Development for repo-local implementation work.
+Use optional Foreman Line `parcel-driven-development` for repo-local implementation work. Apply the [cross-repository coordination contract](references/coordination-contract.md) for initiative state, evidence and gates. The templates below implement that contract.
 
 Use Initiative Coordination when the effort spans:
 

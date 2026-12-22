@@ -5,7 +5,7 @@
  * creation-time decision, not a contract split.
  *
  * `JsonValue` is structurally identical to
- * `skills/parcel-compiler/tool/src/receipts/canonical.ts`'s `JsonValue` by
+ * `contributors/parcel-compiler/tool/src/receipts/canonical.ts`'s `JsonValue` by
  * design (a language-standard shape), but is NOT imported from there — that
  * package is cited by reference only (canonicalization-authority boundary).
  */

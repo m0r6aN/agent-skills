@@ -7,6 +7,8 @@ description: Tests in real browsers via Chrome DevTools MCP. Use when building o
 
 ## Overview
 
+For any browser harness, record the starting state, actions, visible result, relevant console or network evidence, and reproducible steps. The installation below is specific to Chrome DevTools MCP. Use the pinned release in repeatable CI and verify upgrades against the same scenarios.
+
 Use Chrome DevTools MCP to give your agent eyes into the browser. This bridges the gap between static code analysis and live browser execution — the agent can see what the user sees, inspect the DOM, read console logs, analyze network requests, and capture performance data. Instead of guessing what's happening at runtime, verify it.
 
 ## When to Use
@@ -32,7 +34,7 @@ Add the following to your project's `.mcp.json` or Claude Code settings:
   "mcpServers": {
     "chrome-devtools": {
       "command": "npx",
-      "args": ["-y", "chrome-devtools-mcp@latest", "--isolated"]
+      "args": ["-y", "chrome-devtools-mcp@1.16.0", "--isolated"]
     }
   }
 }

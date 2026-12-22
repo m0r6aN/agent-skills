@@ -3,7 +3,7 @@ name: foreman-shaping
 description: Run a Foreman Line Stage A shaping session - turn a raw idea into linted parcel spec drafts plus a schema-valid ShapingResult handed forward to W1-P2. Use when a developer brings an idea that needs to be shaped into one or more dispatchable parcel specs before any build. Not for building a parcel (that is a builder session) and not for filling the Epic/Story tree (that is W1-P2).
 ---
 
-> **Pantheon:** Apply the complete [current OM-PAN-001 mandate](../../docs/standing-mandates/OM-PAN-001.md#current-authority-and-delegated-decisions) (EX14/DA001/D007) to every affected step. Its exact authority, conditional financial activation and evidence gates govern; generic rules below remain unchanged for other goals.
+> Load any project-specific mandates from the target project’s instructions or configured profile and apply them to the affected work.
 
 # /foreman-shaping — Stage A shaping session
 
